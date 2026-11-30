@@ -9,7 +9,7 @@
 
 ### Τίτλος
 
-Τσεπάκι – Υπενθύμιση συνδρομών
+Τσεπάκι – Διαχείριση συνδρομών
 
 ### Σύντομη περιγραφή
 
@@ -58,7 +58,7 @@ Netflix, Spotify, γυμναστήριο, κινητό… Πόσα πληρών�
 
 ### Title
 
-Tsepaki – Subscription tracker
+Tsepaki – Subscription manager
 
 ### Short description
 
