@@ -108,3 +108,25 @@ Ideas or something not working? Write to us at tsepaki.app@gmail.com
 **el:** Η πρώτη δοκιμαστική έκδοση. Πρόσθεσε τις συνδρομές σου και πες μας τι σου άρεσε και τι όχι στο tsepaki.app@gmail.com
 
 **en:** The first test version. Add your subscriptions and tell us what you liked and what you didn’t at tsepaki.app@gmail.com
+
+---
+
+## Γραφικά
+
+- `graphics/icon-512.png`: εικονίδιο εφαρμογής (512×512)
+- `graphics/feature-el.png`, `graphics/feature-en.png`: feature graphic (1024×500)
+
+## Screenshots (2 έως 8, για κινητό)
+
+Με τη demo βάση (`databaseName="tsepaki-demo.db"` στο `src/app/_layout.tsx`), σκούρο θέμα, χωρίς τις ρυθμίσεις του developer.
+
+Προσοχή: το Play θέλει η μεγάλη πλευρά να είναι το πολύ διπλάσια της μικρής. Τα screenshots του iPhone (π.χ. 1170×2532) την ξεπερνάνε, οπότε ή τα κόβεις σε 9:16 (π.χ. 1170×2080, κόβοντας λίγο πάνω και κάτω) ή τα τραβάς από Android.
+
+1. Αρχική: η κάρτα του μήνα και οι επόμενες χρεώσεις
+2. Μια ειδοποίηση πάνω στην οθόνη κλειδώματος («Αύριο σού τραβάει…»)
+3. Προσθήκη: ο κατάλογος υπηρεσιών
+4. Η φόρμα μιας συνδρομής, με τις μέρες και την ώρα υπενθύμισης
+5. Ημερολόγιο
+6. Ιστορικό
+7. Pro: «Γλίτωσέ τα» ή κοινή συνδρομή
+8. Ρυθμίσεις: κλείδωμα, απόκρυψη ποσών, αντίγραφο ασφαλείας
