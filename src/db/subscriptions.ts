@@ -74,8 +74,8 @@ export const insertSubscription = async (db: SQLiteDatabase, subscription: NewSu
   await db.runAsync(
     `INSERT INTO subscriptions
        (id, name, price_cents, cycle, next_charge_date, color, category, service_id, domain,
-        payment_mode, card, is_trial, share, plan)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        payment_mode, card, is_trial, share, plan, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     id,
     subscription.name,
     Math.round(subscription.price * 100),
@@ -90,6 +90,7 @@ export const insertSubscription = async (db: SQLiteDatabase, subscription: NewSu
     subscription.isTrial ? 1 : 0,
     serializeShare(subscription.share),
     subscription.plan ?? null,
+    toIsoDate(new Date()),
   );
 
   return id;
@@ -141,9 +142,12 @@ export const getCardLabels = async (db: SQLiteDatabase) => {
   return rows.map((row) => row.card);
 };
 
-export const cancelSubscription = async (db: SQLiteDatabase, id: string) => {
+// Σε τοπική ημερομηνία: το datetime('now') της SQLite είναι UTC, οπότε μια ακύρωση
+// την 1/1 στη 01:30 θα μετρούσε στην προηγούμενη χρονιά.
+export const cancelSubscription = async (db: SQLiteDatabase, id: string, today = new Date()) => {
   await db.runAsync(
-    "UPDATE subscriptions SET cancelled_at = datetime('now') WHERE id = ?",
+    'UPDATE subscriptions SET cancelled_at = ? WHERE id = ?',
+    toIsoDate(today),
     id,
   );
 };

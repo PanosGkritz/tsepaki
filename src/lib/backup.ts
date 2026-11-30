@@ -2,11 +2,11 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import type { SQLiteDatabase } from 'expo-sqlite';
+import { DATABASE_VERSION as SCHEMA_VERSION } from '../db/migrate';
 import { toIsoDate } from './dates';
 
 const BACKUP_APP = 'tsepaki';
 const BACKUP_VERSION = 1;
-const SCHEMA_VERSION = 12;
 
 // Το κλείδωμα αφορά τη συγκεκριμένη συσκευή, οπότε δεν μεταφέρεται.
 // Ούτε οι τιμές του καταλόγου (ξανακατεβαίνουν) ούτε ο διακόπτης Pro του developer.

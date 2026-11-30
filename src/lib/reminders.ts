@@ -162,7 +162,10 @@ const TEMPLATES: Record<Language, Templates> = {
 export const YEARLY_EXTRA_DAYS = 7;
 // Για τις δωρεάν δοκιμές η υπενθύμιση της προηγούμενης μέρας μπαίνει πάντα.
 const TRIAL_REQUIRED_DAY = 1;
+// Το iPhone κρατάει έως 64 προγραμματισμένες ειδοποιήσεις. Κρατάμε τις πιο κοντινές.
 const MAX_REMINDERS = 60;
+// Πόσες μέρες μπροστά προγραμματίζονται οι υπενθυμίσεις των αυτόματων χρεώσεων.
+const HORIZON_DAYS = 90;
 
 export const REMINDER_DAY_OPTIONS = [{ value: 3 }, { value: 2 }, { value: 1 }, { value: 0 }];
 
@@ -287,11 +290,21 @@ const buildGroupReminder = (
   };
 };
 
-const groupByChargeDate = (subscriptions: Subscription[]) => {
+// Οι χρεώσεις μέχρι το toIso (και πάντα η επόμενη), ώστε οι υπενθυμίσεις να συνεχίζουν να έρχονται
+// ακόμα κι αν ο χρήστης δεν ανοίξει την εφαρμογή για καιρό. Όσες πληρώνει μόνος του έχουν μόνο
+// την επόμενη, γιατί οι μεθεπόμενες εξαρτώνται από το «Το πλήρωσα».
+const upcomingChargeDates = (subscription: Subscription, toIso: string) => {
+  if (subscription.paymentMode === 'manual') return [subscription.nextChargeDate];
+  const end = subscription.nextChargeDate > toIso ? subscription.nextChargeDate : toIso;
+  return chargeDatesBetween(subscription, subscription.nextChargeDate, end);
+};
+
+const groupByChargeDate = (subscriptions: Subscription[], toIso: string) => {
   const groups = new Map<string, Subscription[]>();
   for (const subscription of subscriptions) {
-    const group = groups.get(subscription.nextChargeDate) ?? [];
-    groups.set(subscription.nextChargeDate, [...group, subscription]);
+    for (const date of upcomingChargeDates(subscription, toIso)) {
+      groups.set(date, [...(groups.get(date) ?? []), subscription]);
+    }
   }
   return groups;
 };
@@ -423,47 +436,46 @@ const buildShareReminders = (
   subscriptions: Subscription[],
   settings: ReminderSettings,
   language: Language,
+  toIso: string,
 ): Reminder[] => {
   const templates = TEMPLATES[language];
 
   return subscriptions.flatMap((subscription): Reminder[] => {
     const { share } = subscription;
     if (!share) return [];
+    const { payer } = share;
+    const chargeDates = upcomingChargeDates(subscription, toIso);
 
-    if (share.payer) {
-      return [
-        {
-          id: `${subscription.id}-share-give`,
-          date: buildReminderDate(subscription.nextChargeDate, 1, toClock(settings)),
-          title: subscription.name,
-          body: fillList(templates.shareGive, {
-            amount: formatEuro(getMyCost(subscription), language),
-            name: share.payer,
-          }),
-        },
-      ];
+    if (payer) {
+      const body = fillList(templates.shareGive, {
+        amount: formatEuro(getMyCost(subscription), language),
+        name: payer,
+      });
+      return chargeDates.map((chargeDate) => ({
+        id: `${subscription.id}-share-give-${chargeDate}`,
+        date: buildReminderDate(chargeDate, 1, toClock(settings)),
+        title: subscription.name,
+        body,
+      }));
     }
 
     const { others } = getShareBreakdown(subscription.price, share);
-    const date = parseIsoDate(subscription.nextChargeDate);
-    date.setHours(SHARE_REQUEST_HOUR, 0, 0, 0);
+    const body = templates.shareRequest.replace(
+      '{list}',
+      others.map((person) => `${person.name} ${formatEuro(person.amount, language)}`).join(', '),
+    );
 
-    return [
-      {
-        id: `${subscription.id}-share-ask`,
+    return chargeDates.map((chargeDate) => {
+      const date = parseIsoDate(chargeDate);
+      date.setHours(SHARE_REQUEST_HOUR, 0, 0, 0);
+      return {
+        id: `${subscription.id}-share-ask-${chargeDate}`,
         date,
         title: subscription.name,
-        body: templates.shareRequest.replace(
-          '{list}',
-          others.map((person) => `${person.name} ${formatEuro(person.amount, language)}`).join(', '),
-        ),
-        tap: {
-          kind: 'share',
-          subscriptionId: subscription.id,
-          chargeDate: subscription.nextChargeDate,
-        },
-      },
-    ];
+        body,
+        tap: { kind: 'share', subscriptionId: subscription.id, chargeDate },
+      };
+    });
   });
 };
 
@@ -552,7 +564,11 @@ export const buildReminders = (
     (subscription) => !subscription.isTrial && !subscription.share?.payer,
   );
 
-  const grouped = [...groupByChargeDate(regular).entries()].flatMap(([chargeDate, group]) =>
+  const horizon = new Date(now);
+  horizon.setDate(horizon.getDate() + HORIZON_DAYS);
+  const horizonIso = toIsoDate(horizon);
+
+  const grouped = [...groupByChargeDate(regular, horizonIso).entries()].flatMap(([chargeDate, group]) =>
     settings.reminderDays.map((daysBefore) =>
       buildGroupReminder(chargeDate, group, daysBefore, toClock(settings), language),
     ),
@@ -568,6 +584,7 @@ export const buildReminders = (
     subscriptions.filter((subscription) => !subscription.isTrial),
     settings,
     language,
+    horizonIso,
   );
   const weekly = buildWeeklySummaries(subscriptions, language, now);
   const prices = buildPriceReminders(increases, subscriptions, toClock(settings), language, now);
