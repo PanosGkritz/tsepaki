@@ -36,9 +36,9 @@ export const AppLock = ({ children }: AppLockProps) => {
   }, []);
 
   useEffect(() => {
+    // Χωρίς κλείδωμα το modal κρύβεται ήδη από το `appLock && locked`.
     if (!appLock) {
       lockedRef.current = false;
-      setLocked(false);
       return;
     }
 

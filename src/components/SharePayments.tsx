@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, Share, Text, View } from 'react-native';
 import Animated, {
   FadeIn,
@@ -38,18 +38,20 @@ export const SharePayments = ({ subscription }: SharePaymentsProps) => {
   const [paid, setPaid] = useState<Map<string, Set<string>>>(new Map());
   const [celebrating, setCelebrating] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    const [loadedDates, loadedPaid] = await Promise.all([
+  useEffect(() => {
+    let active = true;
+    Promise.all([
       getRecentChargeDates(db, subscription.id),
       getSharePayments(db, subscription.id),
-    ]);
-    setDates(loadedDates);
-    setPaid(loadedPaid);
+    ]).then(([loadedDates, loadedPaid]) => {
+      if (!active) return;
+      setDates(loadedDates);
+      setPaid(loadedPaid);
+    });
+    return () => {
+      active = false;
+    };
   }, [db, subscription.id]);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const share = subscription.share;
   if (!share || share.payer) return null;

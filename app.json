@@ -11,6 +11,7 @@
       "icon": "./assets/images/icon.png"
     },
     "android": {
+      "package": "com.tsepaki.app",
       "adaptiveIcon": {
         "backgroundColor": "#1F6F54",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

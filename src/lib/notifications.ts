@@ -72,6 +72,8 @@ export const setupNotifications = () => {
   if (Platform.OS === 'android') {
     Notifications.setNotificationChannelAsync(CHANNEL_ID, {
       name: TEXTS[language].channel,
+      // Υπάρχει στο runtime, το eslint-plugin-import απλώς δεν διαβάζει το compiled enum.
+      // eslint-disable-next-line import/namespace
       importance: Notifications.AndroidImportance.HIGH,
     });
   }

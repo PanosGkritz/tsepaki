@@ -45,3 +45,6 @@ example
 
 # local editor / assistant settings
 .claude/
+
+# Claude Code project notes (private)
+CLAUDE.md
