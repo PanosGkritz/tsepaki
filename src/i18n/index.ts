@@ -1,4 +1,5 @@
 import { getLocales } from 'expo-localization';
+import { cancelStrings } from './cancel';
 import { catalogStrings } from './catalog';
 import { commonStrings } from './common';
 import { homeStrings } from './home';
@@ -19,6 +20,7 @@ const strings = {
   ...screenStrings,
   ...settingsStrings,
   ...proStrings,
+  ...cancelStrings,
 };
 
 export type StringKey = keyof typeof strings;

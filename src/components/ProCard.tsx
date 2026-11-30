@@ -19,6 +19,7 @@ const BENEFITS: { icon: IconName; key: StringKey; soon?: true }[] = [
   { icon: 'trending-up-outline', key: 'pro.benefitPrices' },
   { icon: 'bulb-outline', key: 'pro.benefitSave' },
   { icon: 'sparkles-outline', key: 'pro.benefitWrapped' },
+  { icon: 'exit-outline', key: 'pro.benefitCancel' },
   { icon: 'apps-outline', key: 'pro.benefitWidgets', soon: true },
 ];
 

@@ -104,6 +104,10 @@ export const proStrings = {
     el: 'Η χρονιά σου σε συνδρομές, έτοιμη για κοινοποίηση',
     en: 'Your year in subscriptions, ready to share',
   },
+  'pro.benefitCancel': {
+    el: 'Οδηγός ακύρωσης: πού και πώς κλείνεις μια συνδρομή',
+    en: 'Cancel guide: where and how to end a subscription',
+  },
   'pro.benefitWidgets': {
     el: 'Widgets για την αρχική οθόνη του κινητού',
     en: 'Home screen widgets',

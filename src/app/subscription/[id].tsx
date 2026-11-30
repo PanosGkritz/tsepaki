@@ -4,6 +4,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { PriceHistory } from '../../components/PriceHistory';
+import { ProBadge } from '../../components/ProCard';
 import { SharePayments } from '../../components/SharePayments';
 import { SubscriptionForm } from '../../components/SubscriptionForm';
 import { fonts, radius, spacing } from '../../constants/theme';
@@ -45,7 +46,7 @@ const describeTotals = (totals: Totals, t: Translate, language: Language) => {
 export default function EditSubscription() {
   const db = useSQLiteContext();
   const styles = useStyles();
-  const { colors, t, language } = usePreferences();
+  const { colors, t, language, isPro } = usePreferences();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [totals, setTotals] = useState<Totals | null>(null);
@@ -144,6 +145,23 @@ export default function EditSubscription() {
             </View>
           )}
 
+          <Pressable
+            onPress={() =>
+              isPro
+                ? router.push({
+                    pathname: '/cancel-guide',
+                    params: subscription.serviceId ? { serviceId: subscription.serviceId } : {},
+                  })
+                : router.push('/pro')
+            }
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.guideButton, pressed && styles.pressed]}
+          >
+            <Ionicons name="exit-outline" size={20} color={colors.textMuted} />
+            <Text style={styles.actionText}>{t('cancel.entry')}</Text>
+            {!isPro && <ProBadge id="cancelGuideBadge" />}
+          </Pressable>
+
           <View style={styles.actions}>
             <Pressable
               onPress={confirmCancel}
@@ -196,6 +214,15 @@ const useStyles = createStyles((colors) => ({
     marginTop: 2,
   },
   totalsCaption: { color: colors.textMuted, fontSize: 13, fontFamily: fonts.regular },
+  guideButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    height: 50,
+    borderRadius: radius.md,
+    backgroundColor: colors.surface,
+  },
   actions: { flexDirection: 'row', gap: spacing.sm },
   actionButton: {
     flex: 1,
