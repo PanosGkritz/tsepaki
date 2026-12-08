@@ -6,6 +6,7 @@ import numpy as np
 SR = 44100
 rng = np.random.default_rng(7)
 name = sys.argv[1]
+out_name = name.split('+')[-1]
 info = json.loads(subprocess.check_output(['node', 'sfxdump.js', name], cwd=sys.path[0] or '.'))
 DUR = info['duration']
 N = int(DUR * SR)
@@ -154,13 +155,26 @@ mix = music()
 fade = np.ones(N); fi = int(0.6 * SR); fo = int(1.2 * SR)
 fade[:fi] = np.linspace(0, 1, fi); fade[-fo:] = np.linspace(1, 0, fo)
 mix *= fade
+voice = None
+if info.get('voice'):
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', info['voice'], '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'])
+    v = np.frombuffer(raw, np.int16).astype(float) / 32768
+    # ανάσα/θόρυβος στο 21,63–21,83″ χαμηλώνει
+    a0, a1 = int(21.58 * SR), int(21.88 * SR); v[a0:a1] *= 0.25
+    voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
+    # ducking: η μουσική χαμηλώνει όταν μιλάει η φωνή
+    w = int(0.05 * SR); e = np.sqrt(np.convolve(voice ** 2, np.ones(w) / w, 'same'))
+    act = LP((e > 0.01).astype(float), 0.0004)
+    mix *= 1 - 0.45 * np.clip(act * 1.5, 0, 1)
 for t0, kind in info['sfx']:
     s = fx(kind); o = int(t0 * SR); e = min(N, o + len(s))
     if o < N: mix[o:e] += s[:e - o] * 0.85
+if voice is not None:
+    mix = mix / np.max(np.abs(mix)) * 0.30 + voice / np.max(np.abs(voice)) * 0.80
 peak = np.max(np.abs(mix)); mix = mix / peak * 0.89
 st = np.stack([mix, mix], 1)
 import wave
-with wave.open(f'out/{name}_audio.wav', 'wb') as w:
+with wave.open(f'out/{out_name}_audio.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((st * 32767).astype('<i2').tobytes())
 print('ok', name, DUR)

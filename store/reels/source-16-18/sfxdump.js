@@ -1,4 +1,4 @@
 global.window = global;
 global.H$ = new Proxy({}, { get: () => () => 0 });
-require('./' + process.argv[2] + '.js');
-console.log(JSON.stringify({ duration: REEL.duration, sfx: REEL.sfx }));
+for (const p of process.argv[2].split('+')) require('./' + p + '.js');
+console.log(JSON.stringify({ duration: REEL.duration, sfx: REEL.sfx, voice: REEL.voice || null }));

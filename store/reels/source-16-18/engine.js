@@ -444,7 +444,7 @@ function subtitle(t, cues) {
   const k = seg(t, cue.a - 0.05, cue.a + 0.2), out = 1 - seg(t, cue.b, cue.b + 0.25);
   const words = cue.text.split(' ');
   const total = cue.text.length;
-  const prog = seg(t, cue.a, cue.b - 0.2) * total;
+  const prog = cue.marks ? key(t, cue.marks, (k) => k) : seg(t, cue.a, cue.b - 0.2) * total;
   let acc = 0;
   const hl = cue.who === 'B' ? C.orange : C.bright;
   const html = words.map((w) => {
