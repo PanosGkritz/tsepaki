@@ -160,8 +160,17 @@ if info.get('voice'):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', info['voice'], '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'])
     v = np.frombuffer(raw, np.int16).astype(float) / 32768
     # ανάσα/θόρυβος στο 21,63–21,83″ χαμηλώνει
-    a0, a1 = int(21.58 * SR), int(21.88 * SR); v[a0:a1] *= 0.25
-    voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
+    if info['voice'].endswith('v16.mp3'):
+        a0, a1 = int(21.58 * SR), int(21.88 * SR); v[a0:a1] *= 0.25
+    voice = np.zeros(N)
+    if info.get('place'):
+        # κομμάτια της φωνής σε νέες θέσεις: [αρχή, τέλος, νέα αρχή]
+        for s0, s1, d0 in info['place']:
+            c = v[int(s0 * SR):int(s1 * SR)].copy(); f = int(0.03 * SR)
+            c[:f] *= np.linspace(0, 1, f); c[-f:] *= np.linspace(1, 0, f)
+            o = int(d0 * SR); e2 = min(N, o + len(c)); voice[o:e2] += c[:e2 - o]
+    else:
+        voice[:min(N, len(v))] = v[:N]
     # ducking: η μουσική χαμηλώνει όταν μιλάει η φωνή
     w = int(0.05 * SR); e = np.sqrt(np.convolve(voice ** 2, np.ones(w) / w, 'same'))
     act = LP((e > 0.01).astype(float), 0.0004)
