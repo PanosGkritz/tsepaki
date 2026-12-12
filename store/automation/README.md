@@ -6,7 +6,7 @@ Rules that always apply:
 - Instagram account: tsepaki.app (Windsor connector `instagram`, account id 17841423749508968).
 - Voice: `store/reels/tools/tts.py` (the ElevenLabs key is injected by the proxy; never ask for it in chat).
 - Captions: max 5 hashtags, in English. Never write that the voices are AI. Never show the Pro price.
-- End card: before 29/12/2026 "Από 29/12 στο Google Play · Σύντομα και στο App Store"; from 29/12 "Τώρα στο Google Play · Σύντομα και στο App Store".
+- End card: before 19/12/2026 "Από 19/12 στο Google Play · Σύντομα και στο App Store"; from 19/12 "Τώρα στο Google Play · Σύντομα και στο App Store".
 - Reply in Greek, to the owner in the plural (polite form).
 - Commit and push work to branch `main-wlhxsp` only.
 
