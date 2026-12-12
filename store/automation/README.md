@@ -6,7 +6,7 @@ Rules that always apply:
 - Instagram account: tsepaki.app (Windsor connector `instagram`, account id 17841423749508968).
 - Voice: `store/reels/tools/tts.py` (the ElevenLabs key is injected by the proxy; never ask for it in chat).
 - Captions: max 5 hashtags, in English. Never write that the voices are AI. Never show the Pro price.
-- End card: before 19/12/2026 "Από 19/12 στο Google Play · Σύντομα και στο App Store"; from 19/12 "Τώρα στο Google Play · Σύντομα και στο App Store".
+- End card: until Google Play production access is approved and the app is live, "Σύντομα στο Google Play · Σύντομα και στο App Store" (no date). After launch, "Τώρα στο Google Play · Σύντομα και στο App Store". The launch reel (★) goes in the first slot after the app is actually live on Google Play: check the Play listing first.
 - Reply in Greek, to the owner in the plural (polite form).
 - Commit and push work to branch `main-wlhxsp` only.
 
@@ -16,12 +16,12 @@ Rules that always apply:
 3. Write `store/reels/insights/report-<date>.md` following section 5 of the plan. Compare with the previous report.
 4. Commit, push, send a push notification with the 3 key numbers, and show the report in chat.
 
-## Job 2: Evening inbox (daily 21:40 Athens)
-1. Windsor `get_data`: comments of the last 3 days (comment_id, comment_text, comment_username, comment_timestamp, comment_parent_id, media_id) and messages (conversation_id, message_id, message_text, message_from_username, message_timestamp).
+## Job 2: Evening comments (daily 21:40 Athens)
+1. Windsor `get_data`: comments of the last 3 days (comment_id, comment_text, comment_username, comment_timestamp, comment_parent_id, media_id). DMs cannot be read: Instagram does not give Windsor the messaging permission, so do not try.
 2. Ignore what our own account wrote and what was already answered (check `store/automation/inbox-log.md`).
 3. If nothing is new: stop quietly, with no notification.
-4. If something is new: draft replies with the table in section 6 of the plan, show them as a numbered list, and send a push notification: "N νέα σχόλια/DMs, οι απαντήσεις περιμένουν το ΟΚ σου".
-5. Only after an OK: send them with `reply_to_comment` / `reply_to_message`, then log them in `inbox-log.md`.
+4. If something is new: draft replies with the table in section 6 of the plan, show them as a numbered list, and send a push notification: "N νέα σχόλια: οι απαντήσεις περιμένουν το ΟΚ σας".
+5. Only after an OK: send them with `reply_to_comment`, then log them in `inbox-log.md`.
 
 ## Job 3: Sunday drafts (Sundays 19:40 Athens)
 1. Take the next 3 reels of the week from section 4 of the plan.
