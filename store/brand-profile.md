@@ -59,7 +59,7 @@
 ## Channels
 - **Ενεργά:** Μόνο Instagram (Reels, captions, alt text).
 - **Ρυθμός:** περίπου 1 reel κάθε 1–2 μέρες, σε σειρά με αρίθμηση (post 9 έως 19).
-- **Handles:** Instagram (handle: να συμπληρωθεί) · email: tsepaki.app@gmail.com
+- **Handles:** Instagram @tsepaki.app · email: tsepaki.app@gmail.com
 - **Γλώσσες:** Περιεχόμενο στα ελληνικά. Hashtags στα αγγλικά. Αγγλικά μόνο στο Play listing.
 
 ## Operational defaults
