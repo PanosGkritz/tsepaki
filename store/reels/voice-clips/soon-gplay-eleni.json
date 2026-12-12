@@ -1,0 +1,27 @@
+{
+ "text": "[warm] Σύντομα στο Google Play.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Σύντομα",
+   "start": 0.24,
+   "end": 0.64
+  },
+  {
+   "text": "στο",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "text": "Google",
+   "start": 1.04,
+   "end": 1.36
+  },
+  {
+   "text": "Play.",
+   "start": 1.44,
+   "end": 2.08
+  }
+ ]
+}
