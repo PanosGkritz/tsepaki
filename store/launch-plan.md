@@ -117,7 +117,7 @@
 |---|---|---|
 | Ιδέες | εσείς ψάχνετε | Claude: τράπεζα ιδεών + 3 έτοιμα σενάρια κάθε εβδομάδα |
 | Κείμενο φωνής | Claude | Claude |
-| Φωνή | εσείς στο ElevenLabs, μετά αποστολή mp3 | **Claude μέσω ElevenLabs API** (θέλει API key) |
+| Φωνή | εσείς στο ElevenLabs, μετά αποστολή mp3 | **Claude μέσω ElevenLabs API** (`store/reels/tools/tts.py`, key αποθηκευμένο στο cloud) |
 | Συγχρονισμός + βίντεο | Claude | Claude |
 | Caption, alt text, hashtags | Claude | Claude, μαζί με το βίντεο |
 | Ανάρτηση | εσείς, μία-μία | **εσείς, μία φορά την εβδομάδα:** προγραμματισμός των 3 reels στο Meta Business Suite (δωρεάν), ή Windsor.ai από τη local συνεδρία |
