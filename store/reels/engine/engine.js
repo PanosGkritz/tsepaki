@@ -200,6 +200,9 @@ const LOGOS = {
   gym: { bg: '#F5A35C', glyph: (s) => `<svg width="${s * 0.6}" height="${s * 0.6}" viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12" stroke="#2A1608" stroke-width="2.4" stroke-linecap="round"/></svg>` },
   icloud: { bg: '#E8EEF8', glyph: (s) => `<svg width="${s * 0.62}" height="${s * 0.62}" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.4A4.7 4.7 0 0 0 7 18z" fill="#3B8BEB"/></svg>` },
   xbox: { bg: '#107C10', glyph: (s) => `<svg width="${s * 0.58}" height="${s * 0.58}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M7 6c3 2 7 7 9.5 12M17 6c-3 2-7 7-9.5 12" stroke="#fff" stroke-width="2" fill="none"/></svg>` },
+  languages: { bg: '#0C8599', glyph: (s) => `<span style="color:#fff;font:700 ${s * 0.42}px Inter">Aa</span>` },
+  tutoring: { bg: '#1971C2', glyph: (s) => `<svg width="${s * 0.62}" height="${s * 0.62}" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z" fill="#fff"/><path d="M6 11v5c3 2 9 2 12 0v-5" stroke="#fff" stroke-width="2" fill="none"/></svg>` },
+  swim: { bg: '#1C7ED6', glyph: (s) => `<svg width="${s * 0.62}" height="${s * 0.62}" viewBox="0 0 24 24"><path d="M2 15c3-2 5 2 8 0s5 2 8 0 3-1 4 0M2 19c3-2 5 2 8 0s5 2 8 0 3-1 4 0" stroke="#fff" stroke-width="2" fill="none"/></svg>` },
   cosmote: { bg: '#E20074', glyph: (s) => `<span style="color:#fff;font:700 ${s * 0.5}px Inter">T</span>` },
 };
 const logo = (k, s = 36) => { const L = LOGOS[k]; return `<div style="width:${s}px;height:${s}px;border-radius:${s * 0.32}px;background:${L.bg};display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden">${L.glyph(s)}</div>`; };
@@ -218,7 +221,7 @@ function tabBar(active) {
 function row(sub, opts = {}) {
   const amt = opts.hidden ? '•••• €' : euro(sub.price);
   return `<div style="display:flex;align-items:center;gap:12px;padding:11px 14px;${opts.last ? '' : `border-bottom:1px solid ${C.border}`};${opts.style || ''}">${logo(sub.logo, 36)}
-    <div style="flex:1;min-width:0"><div style="${F(500, 14.5)}">${sub.name}</div><div style="${F(400, 11.5, C.muted)};margin-top:2px">${sub.date}${sub.when ? ` · <span style="color:${C.warning}">${sub.when}</span>` : ''}</div></div>
+    <div style="flex:1;min-width:0"><div style="${F(500, 14.5)}">${sub.name}${sub.trial ? ` <span style="margin-left:6px;padding:2px 8px;border-radius:99px;background:rgba(238,154,77,0.18);${F(600, 10.5, C.orange)}">Δοκιμή</span>` : ''}</div><div style="${F(400, 11.5, C.muted)};margin-top:2px">${sub.date}${sub.when ? ` · <span style="color:${C.warning}">${sub.when}</span>` : ''}</div></div>
     <div style="${F(600, 14.5)};font-variant-numeric:tabular-nums">${amt}</div></div>`;
 }
 // home: {total, subs:[...], count, hidden, scroll, highlight:index, newIdx, newK}
@@ -257,15 +260,19 @@ const CATALOG = [
   { k: 'youtube', n: 'YouTube Premium', c: 'Streaming' }, { k: 'disney', n: 'Disney+', c: 'Streaming' },
   { k: 'cosmote', n: 'MagentaTV', c: 'TV' }, { k: 'xbox', n: 'Xbox Game Pass', c: 'Gaming' },
 ];
-// catalog: {query, caret, filtered(bool), pressIdx}
+const OFFLINE = [
+  { k: 'gym', n: 'Γυμναστήριο', c: 'Δραστηριότητες' }, { k: 'tutoring', n: 'Φροντιστήριο', c: 'Δραστηριότητες' },
+  { k: 'languages', n: 'Ξένες γλώσσες', c: 'Δραστηριότητες' }, { k: 'swim', n: 'Κολύμβηση', c: 'Δραστηριότητες' },
+];
+// catalog: {query, caret, filtered(bool), pressIdx, offline(bool), scroll}
 function screenCatalog(st) {
   const q = st.query || '';
   const items = q ? CATALOG.filter((c) => c.n.toLowerCase().startsWith(q.toLowerCase())) : CATALOG;
   const card = (c, i) => `<div data-id="cat-${c.k}" style="background:${C.surface};border-radius:18px;padding:12px;height:104px;position:relative;${st.pressIdx === i ? 'transform:scale(0.96);background:#23262D' : ''}">${logo(c.k, 40)}
      <div style="${F(500, 13.5)};margin-top:12px">${c.n}</div><div style="${F(400, 11, C.muted)}">${c.c}</div>
      <div style="position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:12px;background:${C.raised};display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 2v8M2 6h8" stroke="${C.muted}" stroke-width="1.6" stroke-linecap="round"/></svg></div></div>`;
-  return `<div style="position:absolute;inset:0;background:${C.bg}">${statusBar()}
-  <div style="padding:6px 20px">
+  return `<div style="position:absolute;inset:0;background:${C.bg}">${statusBar()}<div style="position:absolute;left:0;right:0;top:34px;bottom:74px;overflow:hidden">
+  <div style="padding:6px 20px;transform:translateY(${-(st.scroll || 0)}px)">
     <div style="${F(600, 26, C.text, 'letter-spacing:-0.5px')}">Νέα συνδρομή</div>
     <div data-id="search" style="margin-top:14px;background:${C.surface};border-radius:16px;height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;${st.focus ? `box-shadow:0 0 0 1.5px ${C.bright} inset` : ''}">${ic.search(C.muted)}
       <span style="${F(400, 14, q ? C.text : C.muted)}">${q || 'Αναζήτηση, π.χ. Netflix'}</span>${st.focus && st.caret ? `<span style="width:1.5px;height:18px;background:${C.bright};margin-left:-6px"></span>` : ''}</div>
@@ -273,7 +280,9 @@ function screenCatalog(st) {
     <div style="${F(600, 14)};margin:16px 0 10px">${q ? 'Αποτελέσματα' : 'Δημοφιλείς στην Ελλάδα'}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${items.map(card).join('')}</div>
     ${q ? '' : `<div style="text-align:center;${F(500, 12.5, C.bright)};margin-top:14px">Δείξε όλες (41)</div>`}
-  </div>${tabBar('')}</div>`;
+    ${st.offline ? `<div style="${F(600, 14)};margin:22px 0 2px">Συνδρομές εκτός internet</div><div style="${F(400, 11.5, C.muted)};margin-bottom:10px">Ό,τι πληρώνεις σταθερά: γυμναστήριο, μαθήματα, φροντιστήριο, ενοίκιο.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${OFFLINE.map((c, i) => card(c, 100 + i)).join('')}</div>` : ''}
+  </div></div>${tabBar('')}</div>`;
 }
 // form: {svc, plans:[[name,price]], sel, price, savePress}
 function screenForm(st) {
@@ -282,15 +291,17 @@ function screenForm(st) {
   <div style="padding:6px 20px">
     <div style="display:flex;align-items:center;gap:6px">${ic.chevL(C.text)}<span style="${F(600, 18)}">Νέα συνδρομή</span></div>
     <div style="display:flex;flex-direction:column;align-items:center;margin-top:16px">${logo(svc.k, 64)}<div style="${F(600, 17)};margin-top:8px">${svc.n}</div></div>
-    <div style="${F(500, 12, C.muted)};margin:16px 0 6px">Πακέτο</div>
+    ${st.plans && st.plans.length ? `<div style="${F(500, 12, C.muted)};margin:16px 0 6px">Πακέτο</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">${st.plans.map((p, i) => `<span data-id="plan-${i}" style="height:34px;padding:0 12px;border-radius:99px;display:flex;align-items:center;${st.sel === i ? `background:${C.text};${F(500, 12.5, C.bg)}` : `background:${C.surface};${F(500, 12.5, C.text)}`};${st.press === i ? 'transform:scale(0.95)' : ''}">${p[0]} · ${euro(p[1]).replace(' €', ' €/μήνα')}</span>`).join('')}</div>
-    <div style="${F(400, 11, C.muted)};margin-top:8px">Τιμές Δεκεμβρίου 2026. Αν πληρώνεις άλλο ποσό, άλλαξέ το από κάτω.</div>
+    ${st.trialMode ? '' : `<div style="${F(400, 11, C.muted)};margin-top:8px">Τιμές Δεκεμβρίου 2026. Αν πληρώνεις άλλο ποσό, άλλαξέ το από κάτω.</div>`}` : `<div style="${F(400, 11.5, C.muted)};margin-top:12px;text-align:center">Την πληρώνεις εσύ, π.χ. με μετρητά ή μεταφορά. Πατάς «Πλήρωσα» και σου θυμίζω αν την ξεχάσεις.</div>`}
     <div style="${F(500, 12, C.muted)};margin:14px 0 6px">Τιμή</div>
-    <div style="background:${C.surface};border-radius:16px;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;${F(500, 15, st.price ? C.text : C.muted)}"><span>${st.price ? st.price.toFixed(2).replace('.', ',') : '0,00'}</span><span style="color:${C.muted}">€</span></div>
-    <div style="${F(500, 12, C.muted)};margin:14px 0 6px">Συχνότητα</div>
-    <div style="background:${C.surface};border-radius:16px;height:44px;display:flex;padding:4px"><span style="flex:1;border-radius:12px;background:${C.raised};display:flex;align-items:center;justify-content:center;${F(500, 13)}">Μηνιαία</span><span style="flex:1;display:flex;align-items:center;justify-content:center;${F(500, 13, C.muted)}">Ετήσια</span></div>
-    <div style="${F(500, 12, C.muted)};margin:14px 0 6px">Επόμενη χρέωση</div>
-    <div style="background:${C.surface};border-radius:16px;height:46px;display:flex;align-items:center;padding:0 14px;${F(500, 14)}">Τετάρτη 23/12</div>
+    <div data-id="price" style="background:${C.surface};border-radius:16px;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;${F(500, 15, (st.price || st.priceText) ? C.text : C.muted)};${st.priceFocus ? `box-shadow:0 0 0 1.5px ${C.bright} inset` : ''}"><span>${st.priceText != null ? (st.priceText || '0,00') + (st.priceFocus && Math.floor(st.caretT * 2.5) % 2 === 0 ? '<span style="display:inline-block;width:1.5px;height:17px;background:' + C.bright + ';margin-left:2px;vertical-align:middle"></span>' : '') : st.price ? st.price.toFixed(2).replace('.', ',') : '0,00'}</span><span style="color:${C.muted}">€</span></div>
+    ${st.trialMode ? `<div style="margin-top:14px;background:${C.surface};border-radius:16px;padding:12px 14px;${st.trialGlow ? `box-shadow:0 0 0 ${1.5 + 2 * st.trialGlow}px rgba(238,154,77,${0.5 + 0.5 * st.trialGlow}) inset` : ''}"><div style="display:flex;align-items:center;justify-content:space-between"><span style="${F(500, 14)}">Είναι δωρεάν δοκιμή</span>
+      <span data-id="tog-trial" style="width:46px;height:28px;border-radius:14px;background:${st.trial ? C.accent : C.raised};position:relative;${st.trialPress ? 'transform:scale(0.94)' : ''}"><span style="position:absolute;top:3px;left:${st.trial ? 21 : 3}px;width:22px;height:22px;border-radius:11px;background:#fff"></span></span></div>
+      <div style="${F(400, 11, C.muted)};margin-top:6px">Θα σου θυμίσουμε πριν λήξει, για να την ακυρώσεις αν δεν τη θες.</div></div>` : `<div style="${F(500, 12, C.muted)};margin:14px 0 6px">Συχνότητα</div>
+    <div style="background:${C.surface};border-radius:16px;height:44px;display:flex;padding:4px"><span style="flex:1;border-radius:12px;background:${C.raised};display:flex;align-items:center;justify-content:center;${F(500, 13)}">Μηνιαία</span><span style="flex:1;display:flex;align-items:center;justify-content:center;${F(500, 13, C.muted)}">Ετήσια</span></div>`}
+    <div style="${F(500, 12, st.trial ? C.orange : C.muted)};margin:14px 0 6px">${st.trial ? 'Λήγει η δοκιμή' : 'Επόμενη χρέωση'}</div>
+    <div data-id="next-date" style="background:${C.surface};border-radius:16px;height:46px;display:flex;align-items:center;padding:0 14px;${F(500, 14)};${st.dateGlow ? `box-shadow:0 0 0 ${1.5 + 2 * st.dateGlow}px rgba(238,154,77,${0.5 + 0.5 * st.dateGlow}) inset` : ''}">${st.date || 'Τετάρτη 23/12'}</div>
   </div>
   <div data-id="save" style="position:absolute;left:20px;right:20px;bottom:26px;height:52px;border-radius:20px;background:${C.accent};display:flex;align-items:center;justify-content:center;${F(600, 15, '#fff')};${st.savePress ? 'transform:scale(0.97);opacity:0.85' : ''}">Αποθήκευση</div></div>`;
 }
@@ -476,7 +487,8 @@ function endCard(t, a, line) {
     <img src="icon.png" style="width:230px;height:230px;border-radius:62px;transform:scale(${ik});box-shadow:0 20px 60px rgba(31,111,84,0.55)"/>
     <div style="font-family:Inter;font-weight:700;font-size:92px;color:${C.cream};margin-top:40px;letter-spacing:-2px">Τσεπάκι</div>
     <div style="font-family:Inter;font-weight:500;font-size:40px;color:${C.bright};margin-top:10px;opacity:${seg(t, a + 0.6, 1.0 + a)}">${line}</div>
-    <div style="margin-top:46px;padding:16px 34px;border-radius:99px;background:${C.cream};font-family:Inter;font-weight:600;font-size:34px;color:#16201B;opacity:${seg(t, a + 1.0, a + 1.4)}">Σύντομα στο Google Play</div>
+    <div style="margin-top:46px;padding:16px 34px;border-radius:99px;background:${C.cream};font-family:Inter;font-weight:600;font-size:34px;color:#16201B;opacity:${seg(t, a + 1.0, a + 1.4)}">${window.REEL && window.REEL.live ? 'Τώρα στο Google Play' : 'Σύντομα στο Google Play'}</div>
+    <div style="margin-top:22px;font-family:Inter;font-weight:500;font-size:30px;color:${C.cream};opacity:${0.85 * seg(t, a + 1.3, a + 1.7)}">Σύντομα και στο App Store</div>
   </div>`;
 }
 

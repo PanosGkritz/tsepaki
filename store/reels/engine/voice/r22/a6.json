@@ -1,0 +1,27 @@
+{
+ "text": "Δύο. «Εκτός internet»: γυμναστήριο.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Δύο.",
+   "start": 0.0,
+   "end": 0.68
+  },
+  {
+   "text": "«Εκτός",
+   "start": 0.88,
+   "end": 1.36
+  },
+  {
+   "text": "internet»:",
+   "start": 1.52,
+   "end": 2.48
+  },
+  {
+   "text": "γυμναστήριο.",
+   "start": 2.64,
+   "end": 3.68
+  }
+ ]
+}

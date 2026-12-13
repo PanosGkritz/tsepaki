@@ -1,0 +1,22 @@
+{
+ "text": "[shocked] Ογδόντα εννιά ευρώ;!",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Ογδόντα",
+   "start": 0.08,
+   "end": 0.56
+  },
+  {
+   "text": "εννιά",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "text": "ευρώ;!",
+   "start": 1.04,
+   "end": 1.92
+  }
+ ]
+}

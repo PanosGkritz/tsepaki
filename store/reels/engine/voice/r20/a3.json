@@ -1,0 +1,27 @@
+{
+ "text": "Ένα. Πατάς το συν.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Ένα.",
+   "start": 0.0,
+   "end": 0.6
+  },
+  {
+   "text": "Πατάς",
+   "start": 0.8,
+   "end": 1.2
+  },
+  {
+   "text": "το",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "text": "συν.",
+   "start": 1.44,
+   "end": 2.08
+  }
+ ]
+}

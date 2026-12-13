@@ -15,7 +15,9 @@ def call(path, body=None):
     with urllib.request.urlopen(req) as r:
         return json.load(r)
 
-def used(): return call('/user/subscription')['character_count']
+def used():
+    try: return call('/user/subscription')['character_count']
+    except Exception: return None  # ο μετρητής είναι προαιρετικός (μπορεί να δώσει 429)
 
 def tts(voice, text, out, model='eleven_v4'):
     vid = VOICES.get(voice, voice)
@@ -32,7 +34,8 @@ def tts(voice, text, out, model='eleven_v4'):
     if cur: words.append(cur)
     words = [w for w in words if not (w['text'].startswith('[') and w['text'].endswith(']'))]
     json.dump({'text': text, 'voice': vid, 'model': model, 'words': words}, open(out.rsplit('.', 1)[0] + '.json', 'w'), ensure_ascii=False, indent=1)
-    print(f'{out}: {used() - before} credits, {len(words)} λέξεις')
+    after = used()
+    print(f'{out}: {after - before if before is not None and after is not None else "?"} credits, {len(words)} λέξεις')
 
 if __name__ == '__main__':
     tts(sys.argv[1], sys.argv[2], sys.argv[3])
