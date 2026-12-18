@@ -1,0 +1,12 @@
+{
+ "text": "[warm] Τσεπάκι.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Τσεπάκι.",
+   "start": 0.128,
+   "end": 1.04
+  }
+ ]
+}

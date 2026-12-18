@@ -1,0 +1,32 @@
+{
+ "text": "[confident] Συνδρομές; Εγώ μόνο Netflix έχω.",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Συνδρομές;",
+   "start": 0.08,
+   "end": 1.0
+  },
+  {
+   "text": "Εγώ",
+   "start": 1.2,
+   "end": 1.52
+  },
+  {
+   "text": "μόνο",
+   "start": 1.76,
+   "end": 2.0
+  },
+  {
+   "text": "Netflix",
+   "start": 2.24,
+   "end": 2.48
+  },
+  {
+   "text": "έχω.",
+   "start": 2.52,
+   "end": 3.12
+  }
+ ]
+}

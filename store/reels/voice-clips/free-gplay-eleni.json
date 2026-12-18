@@ -1,0 +1,27 @@
+{
+ "text": "[warm] Δωρεάν στο Google Play.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Δωρεάν",
+   "start": 0.16,
+   "end": 0.72
+  },
+  {
+   "text": "στο",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "text": "Google",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "text": "Play.",
+   "start": 1.44,
+   "end": 2.0
+  }
+ ]
+}

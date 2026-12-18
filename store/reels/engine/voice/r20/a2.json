@@ -1,0 +1,37 @@
+{
+ "text": "[playful] Για μέτρα τες. Είναι τρία βήματα.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Για",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "text": "μέτρα",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "text": "τες.",
+   "start": 0.88,
+   "end": 1.44
+  },
+  {
+   "text": "Είναι",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "text": "τρία",
+   "start": 1.92,
+   "end": 2.16
+  },
+  {
+   "text": "βήματα.",
+   "start": 2.24,
+   "end": 3.04
+  }
+ ]
+}

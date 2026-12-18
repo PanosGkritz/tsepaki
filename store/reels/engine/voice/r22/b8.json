@@ -1,0 +1,32 @@
+{
+ "text": "[shocked] Εκατόν εννιά ευρώ τον μήνα;!",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Εκατόν",
+   "start": 0.08,
+   "end": 0.6
+  },
+  {
+   "text": "εννιά",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "text": "ευρώ",
+   "start": 0.96,
+   "end": 1.2
+  },
+  {
+   "text": "τον",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "μήνα;!",
+   "start": 1.52,
+   "end": 2.08
+  }
+ ]
+}
