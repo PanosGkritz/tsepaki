@@ -241,7 +241,7 @@ function screenHome(st) {
     <div style="${F(400, 12.5, C.muted)}">Καλημέρα</div>
     <div style="display:flex;justify-content:space-between;align-items:center"><div style="${F(600, 26, C.text, 'letter-spacing:-0.5px')}">Το Τσεπάκι μου</div></div>
     <div style="margin-top:14px;background:${C.accent};border-radius:26px;padding:18px">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span style="${F(500, 12.5, '#DDF2E7')}">Δεκέμβριος 2026</span>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="${F(500, 12.5, '#DDF2E7')}">${st.monthLabel || 'Δεκέμβριος 2026'}</span>
       <span style="display:flex;gap:6px;align-items:center"><span style="background:rgba(255,255,255,0.14);border-radius:99px;padding:4px 10px;${F(500, 11, '#fff')}">${st.count ?? st.subs.length} συνδρομές</span>
       <span data-id="eye" style="width:26px;height:26px;border-radius:13px;background:rgba(255,255,255,${st.eyePress ? 0.35 : 0.14});display:flex;align-items:center;justify-content:center">${hidden ? ic.eyeOff('#fff', 15) : ic.eye('#fff', 15)}</span></span></div>
       <div style="${F(600, 38, '#fff', 'letter-spacing:-1px;font-variant-numeric:tabular-nums')};margin-top:10px">${total}</div>
@@ -308,14 +308,14 @@ function screenForm(st) {
 // calendar: {sel, dots:{day:[logos]}, pulse:day, list:[subs], monthTotal}
 function screenCalendar(st) {
   const days = ['Δ', 'Τ', 'Τ', 'Π', 'Π', 'Σ', 'Κ'];
-  const first = 1; // 1/12/2026 είναι Τρίτη → στήλη 1
+  const first = st.first ?? 1; // 1/12/2026 είναι Τρίτη → στήλη 1
   let cells = '';
   for (let i = 0; i < first; i++) cells += '<div></div>';
   for (let d = 1; d <= 31; d++) {
     const sel = st.sel === d, dots = st.dots[d] || [];
     const pulse = st.pulse && st.pulse[d] ? st.pulse[d] : 0;
     cells += `<div style="height:44px;display:flex;flex-direction:column;align-items:center;gap:3px">
-      <div data-id="day-${d}" style="width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;${sel ? `background:${C.accent};${F(600, 13.5, '#fff')}` : d === 8 ? `box-shadow:0 0 0 1.5px ${C.muted} inset;${F(500, 13.5)}` : F(500, 13.5)}">${d}</div>
+      <div data-id="day-${d}" style="width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;${sel ? `background:${C.accent};${F(600, 13.5, '#fff')}` : d === (st.today ?? 8) ? `box-shadow:0 0 0 1.5px ${C.muted} inset;${F(500, 13.5)}` : F(500, 13.5)}">${d}</div>
       <div style="display:flex;gap:2px;height:7px;transform:scale(${1 + pulse * 0.8})">${dots.map((c) => `<span style="width:6px;height:6px;border-radius:3px;background:${c}"></span>`).join('')}</div></div>`;
   }
   const list = st.list && st.list.length
@@ -326,7 +326,7 @@ function screenCalendar(st) {
     <div style="${F(600, 26, C.text, 'letter-spacing:-0.5px')}">Ημερολόγιο</div>
     <div style="margin-top:12px;background:${C.surface};border-radius:24px;padding:12px 10px 8px">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:0 6px"><span style="width:30px;height:30px;border-radius:15px;background:${C.raised};display:flex;align-items:center;justify-content:center">${ic.chevL(C.text)}</span>
-        <div style="text-align:center"><div style="${F(600, 14.5)}">Δεκέμβριος 2026</div><div style="${F(400, 11, C.muted)}">${euro(st.monthTotal)} · πληρώθηκαν ${euro(st.paid ?? 0)}</div></div>
+        <div style="text-align:center"><div style="${F(600, 14.5)}">${st.monthLabel || 'Δεκέμβριος 2026'}</div><div style="${F(400, 11, C.muted)}">${euro(st.monthTotal)} · πληρώθηκαν ${euro(st.paid ?? 0)}</div></div>
         <span style="width:30px;height:30px;border-radius:15px;background:${C.raised};display:flex;align-items:center;justify-content:center">${ic.chevR(C.text)}</span></div>
       <div style="display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px;text-align:center;${F(500, 11, C.muted)}">${days.map((d) => `<div>${d}</div>`).join('')}</div>
       <div style="display:grid;grid-template-columns:repeat(7,1fr);margin-top:6px">${cells}</div>

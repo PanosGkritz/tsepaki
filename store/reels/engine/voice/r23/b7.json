@@ -1,0 +1,22 @@
+{
+ "text": "[relieved] Ιανουάριος χωρίς εκπλήξεις.",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Ιανουάριος",
+   "start": 0.08,
+   "end": 0.8
+  },
+  {
+   "text": "χωρίς",
+   "start": 0.88,
+   "end": 1.28
+  },
+  {
+   "text": "εκπλήξεις.",
+   "start": 1.32,
+   "end": 2.32
+  }
+ ]
+}

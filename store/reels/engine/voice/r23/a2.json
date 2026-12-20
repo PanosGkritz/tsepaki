@@ -1,0 +1,22 @@
+{
+ "text": "[knowing] Οι χρεώσεις όχι.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Οι",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "text": "χρεώσεις",
+   "start": 0.24,
+   "end": 1.04
+  },
+  {
+   "text": "όχι.",
+   "start": 1.28,
+   "end": 2.08
+  }
+ ]
+}

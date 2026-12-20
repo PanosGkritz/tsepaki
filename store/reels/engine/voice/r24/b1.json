@@ -1,0 +1,42 @@
+{
+ "text": "[casual] Τρεις μήνες έχω να ανοίξω το Netflix.",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Τρεις",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "text": "μήνες",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "text": "έχω",
+   "start": 0.76,
+   "end": 0.92
+  },
+  {
+   "text": "να",
+   "start": 0.96,
+   "end": 1.013
+  },
+  {
+   "text": "ανοίξω",
+   "start": 1.04,
+   "end": 1.32
+  },
+  {
+   "text": "το",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "text": "Netflix.",
+   "start": 1.72,
+   "end": 2.24
+  }
+ ]
+}

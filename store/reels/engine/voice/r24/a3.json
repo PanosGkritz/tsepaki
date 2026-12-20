@@ -1,0 +1,32 @@
+{
+ "text": "[upbeat] Κόψ' το σε τρία βήματα.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Κόψ'",
+   "start": 0.08,
+   "end": 0.347
+  },
+  {
+   "text": "το",
+   "start": 0.373,
+   "end": 0.48
+  },
+  {
+   "text": "σε",
+   "start": 0.52,
+   "end": 0.72
+  },
+  {
+   "text": "τρία",
+   "start": 0.76,
+   "end": 1.0
+  },
+  {
+   "text": "βήματα.",
+   "start": 1.04,
+   "end": 1.84
+  }
+ ]
+}
