@@ -151,6 +151,8 @@ export const services: ServiceTemplate[] = [
   },
   { id: 'crunchyroll', name: 'Crunchyroll', domain: 'crunchyroll.com', color: '#F47521', category: 'streaming' },
   { id: 'mubi', name: 'MUBI', domain: 'mubi.com', color: '#001489', category: 'streaming' },
+  { id: 'paramountplus', name: 'Paramount+', domain: 'paramountplus.com', color: '#0064FF', category: 'streaming' },
+  { id: 'twitch', name: 'Twitch', domain: 'twitch.tv', color: '#9146FF', category: 'streaming' },
 
   {
     id: 'applemusic',
@@ -166,6 +168,8 @@ export const services: ServiceTemplate[] = [
   },
   { id: 'deezer', name: 'Deezer', domain: 'deezer.com', color: '#A238FF', category: 'music' },
   { id: 'tidal', name: 'TIDAL', domain: 'tidal.com', color: '#000000', category: 'music' },
+  { id: 'audible', name: 'Audible', domain: 'audible.com', color: '#F8991C', category: 'music' },
+  { id: 'storytel', name: 'Storytel', domain: 'storytel.com', color: '#FF5C28', category: 'music' },
 
   {
     id: 'chatgpt',
@@ -252,6 +256,9 @@ export const services: ServiceTemplate[] = [
   { id: 'duolingo', name: 'Duolingo', domain: 'duolingo.com', color: '#58CC02', category: 'tools' },
   { id: 'linkedin', name: 'LinkedIn Premium', domain: 'linkedin.com', color: '#0A66C2', category: 'tools' },
   { id: 'nordvpn', name: 'NordVPN', domain: 'nordvpn.com', color: '#4687FF', category: 'tools' },
+  { id: 'adobe', name: 'Adobe Creative Cloud', domain: 'adobe.com', color: '#FA0F00', category: 'tools' },
+  { id: 'notion', name: 'Notion', domain: 'notion.so', color: '#000000', category: 'tools' },
+  { id: 'strava', name: 'Strava', domain: 'strava.com', color: '#FC4C02', category: 'tools' },
 
   {
     id: 'skroutz',
@@ -291,6 +298,7 @@ export const services: ServiceTemplate[] = [
   { id: 'vodafone', name: 'Vodafone', domain: 'vodafone.gr', color: '#E60000', category: 'mobile' },
   { id: 'magentatv', name: 'MagentaTV', domain: 'telekom.com', color: '#E20074', category: 'tv' },
   { id: 'nova', name: 'Nova', domain: 'nova.gr', color: '#0055A5', category: 'tv' },
+  { id: 'vodafonetv', name: 'Vodafone TV', domain: 'vodafone.gr', color: '#E60000', category: 'tv' },
   {
     id: 'gym',
     name: 'Γυμναστήριο',

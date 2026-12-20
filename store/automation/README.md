@@ -23,9 +23,10 @@ Rules that always apply:
 4. If something is new: draft replies with the table in section 6 of the plan, show them as a numbered list, and send a push notification: "N νέα σχόλια: οι απαντήσεις περιμένουν το ΟΚ σας".
 5. Only after an OK: send them with `reply_to_comment`, then log them in `inbox-log.md`.
 
-## Job 3: Sunday drafts (Sundays 19:40 Athens)
-1. Take the next 3 reels of the week from section 4 of the plan.
+## Job 3: Sunday drafts (Sundays 21:40 Athens)
+From 20/12: **2 reels a week** (Wednesday 21:00, Sunday 12:00 Athens) in the **new visual style** (`store/reels/style-v2.md`). Google Play launch moved to about mid-January 2027: say «Σύντομα στο Google Play», no date. Never show the Pro price.
+1. Take the next 2 reels of the week from section 4 of the plan.
 2. Write scenes as `store/reels/engine/reelNN.js` (`reel18.js` is the reference), generate the voice with tts.py (one take), render, mix, and save `store/reels/post-NN.mp4` + `cover-NN.jpg` + a caption in `store/reels/week-<n>.md`.
 3. Check frames and audio levels. Commit and push (the raw.githubusercontent URL is used for publishing).
-4. Send a push notification "Τα 3 reels της εβδομάδας είναι έτοιμα για έγκριση" and show them.
-5. After one OK for the week: create 3 one-shot scheduled tasks at the plan's times, each publishing one approved reel with `create_video_post` (share_to_feed true, cover_url = the jpg). On a timeout, never retry: check `get_action_history` first.
+4. Send a push notification "Τα 2 reels της εβδομάδας είναι έτοιμα για έγκριση" and show them.
+5. After one OK for the week: create 2 one-shot scheduled tasks at the plan's times, each publishing one approved reel with `create_video_post` (share_to_feed true, cover_url = the jpg). On a timeout, never retry: check `get_action_history` first.
