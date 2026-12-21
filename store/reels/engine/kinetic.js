@@ -19,7 +19,7 @@
   }
   const big = (txt, size, color = K.ink, extra = '') => `<div style="font-family:'Inter Display',Inter;font-weight:900;font-size:${size}px;line-height:0.95;letter-spacing:${-size * 0.025}px;color:${color};${extra}">${txt}</div>`;
   const block = (txt, size, bg, color = K.ink) => `<div style="display:inline-block;${INK};border-radius:30px;background:${bg};padding:8px 36px 20px">${big(txt, size, color)}</div>`;
-  const sticker = (txt, bg, size = 44, color = K.ink) => `<div style="display:inline-block;${INK};border-radius:24px;background:${bg};padding:16px 28px;font:900 ${size}px Inter;color:${color};white-space:nowrap">${txt}</div>`;
+  const sticker = (txt, bg, size = 44, color = K.ink) => `<div style="display:inline-block;${INK};border-radius:24px;background:${bg};padding:16px 28px;font:900 ${size}px Inter;line-height:1.1;color:${color};white-space:nowrap">${txt}</div>`;
   const tag = (txt, dark) => `<div style="position:absolute;left:60px;top:70px;font:800 34px Inter;background:${dark ? K.cream : K.ink};color:${dark ? K.ink : K.cream};padding:12px 26px;border-radius:999px">${txt}</div>`;
   // βήμα ①②③ πάνω από το κινητό
   function step(t, s) {

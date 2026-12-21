@@ -29,8 +29,9 @@
       L.push(slam(t, 0.45, big('ΧΡΙΣΤΟΥ-<br>ΓΕΝΝΑ', 190, K.cream), { y: 480 }));
       L.push(slam(t, 1.0, big('ΤΕΛΕΙΩΝΟΥΝ.', 140, K.bright), { y: 860 }));
       L.push(slam(t, 2.35, block('ΟΙ ΧΡΕΩΣΕΙΣ', 120, K.cream), { y: 1120, rot: -3 }));
-      L.push(slam(t, 2.9, block('ΟΧΙ.', 200, K.bright), { y: 1380, x: 380, rot: 4 }));
-      L.push(slam(t, 0.8, sticker('🎄', K.cream, 70), { y: 1720, x: 820, rot: 10 }));
+      L.push(slam(t, 2.9, block('ΟΧΙ.', 200, K.bright), { y: 1320, x: 380, rot: 4 }));
+      L.push(slam(t, 0.8, sticker('🎄', K.cream, 70), { y: 290, x: 830, rot: 10 }));
+      L.push(slam(t, -0.2, sticker('73,96 €<br>ΦΕΥΓΟΥΝ ΤΟΝ ΓΕΝΑΡΗ', K.cream, 58), { y: 1660, rot: -3 }));
     } else if (t < 8.35) {
       bg = K.bright; gridC = '0,0,0';
       L.push(tag('ΤΣΕΠΑΚΙ · ΟΔΗΓΟΣ #4'));

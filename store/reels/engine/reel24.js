@@ -47,7 +47,8 @@
       L.push(slam(t, 0.9, big('ΔΕΝ ΤΟ<br>ΑΝΟΙΞΕΣ.', 170, K.bright), { y: 520 }));
       L.push(slam(t, 2.7, block('ΤΟ ΠΛΗΡΩΝΕΙΣ', 110, K.cream), { y: 1000, rot: -3 }));
       L.push(slam(t, 3.3, block('ΑΚΟΜΑ.', 180, K.bright), { y: 1230, x: 300, rot: 3 }));
-      L.push(slam(t, 1.4, sticker('😴', K.cream, 70), { y: 1640, x: 820, rot: 9 }));
+      L.push(slam(t, 1.4, sticker('😴', K.cream, 70), { y: 560, x: 850, rot: 9 }));
+      L.push(slam(t, -0.2, sticker('13,99 € ΤΟΝ ΜΗΝΑ', K.cream, 64), { y: 1680, rot: -3 }));
     } else if (t < 7.15) {
       bg = K.bright; gridC = '0,0,0';
       L.push(tag('ΤΣΕΠΑΚΙ · ΟΔΗΓΟΣ #5'));
