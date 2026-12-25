@@ -56,7 +56,7 @@ export const getUpcomingItems = (
           status: 'upcoming',
         });
       }
-      date = addCycle(date, subscription.cycle);
+      date = addCycle(date, subscription.cycle, subscription.billingDay);
     }
 
     return items;

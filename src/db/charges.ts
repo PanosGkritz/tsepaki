@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import type { CalendarItem } from '../lib/calendar';
-import { addCycle, toIsoDate } from '../lib/dates';
+import { addCycle, getDayOfMonth, toIsoDate } from '../lib/dates';
+import type { NextPayment } from '../lib/payments';
 import { getMyCost } from '../lib/share';
 import { getSubscriptions, toPaymentMode } from './subscriptions';
 
@@ -40,10 +41,13 @@ const moveNextChargeDate = async (
   subscriptionId: string,
   fromDate: string,
   toDate: string,
+  billingDay = getDayOfMonth(fromDate),
 ) => {
   await db.runAsync(
-    'UPDATE subscriptions SET next_charge_date = ? WHERE id = ? AND next_charge_date = ?',
+    `UPDATE subscriptions SET next_charge_date = ?, billing_day = ?
+     WHERE id = ? AND next_charge_date = ?`,
     toDate,
+    billingDay,
     subscriptionId,
     fromDate,
   );
@@ -67,17 +71,25 @@ export const processDueCharges = async (db: SQLiteDatabase, today = new Date()) 
 
     while (nextDate < todayIso) {
       await recordCharge(db, subscription.id, getMyCost(subscription), nextDate);
-      nextDate = addCycle(nextDate, subscription.cycle);
+      nextDate = addCycle(nextDate, subscription.cycle, subscription.billingDay);
     }
 
-    await moveNextChargeDate(db, subscription.id, subscription.nextChargeDate, nextDate);
+    await moveNextChargeDate(
+      db,
+      subscription.id,
+      subscription.nextChargeDate,
+      nextDate,
+      subscription.billingDay,
+    );
   }
 };
 
+// Χωρίς next, η επόμενη πληρωμή μένει στη μέρα που είναι πάντα.
 export const markChargesPaid = async (
   db: SQLiteDatabase,
   subscriptionIds: string[],
   chargeDate: string,
+  next?: NextPayment,
 ) => {
   const subscriptions = await getSubscriptions(db);
 
@@ -86,7 +98,13 @@ export const markChargesPaid = async (
     if (subscription.nextChargeDate !== chargeDate) continue;
 
     await recordCharge(db, subscription.id, getMyCost(subscription), chargeDate);
-    await moveNextChargeDate(db, subscription.id, chargeDate, addCycle(chargeDate, subscription.cycle));
+    await moveNextChargeDate(
+      db,
+      subscription.id,
+      chargeDate,
+      next?.date ?? addCycle(chargeDate, subscription.cycle, subscription.billingDay),
+      next?.billingDay ?? subscription.billingDay,
+    );
   }
 };
 

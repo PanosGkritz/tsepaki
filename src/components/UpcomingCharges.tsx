@@ -4,8 +4,11 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { fonts, radius, spacing } from '../constants/theme';
-import { daysUntil, formatChargeDay, formatRelativeDays } from '../lib/dates';
+import { daysUntil, formatChargeDay, formatRelativeDays, parseIsoDate } from '../lib/dates';
+import { getMonthName } from '../lib/stats';
 import { createStyles } from '../lib/styles';
+import { getMonthLabel } from '../lib/summary';
+import { getMonthDivider } from '../lib/upcoming';
 import { usePreferences } from '../providers/PreferencesProvider';
 import type { Subscription } from '../types/subscription';
 import { SubscriptionRow } from './SubscriptionRow';
@@ -45,7 +48,20 @@ export const UpcomingCharges = ({
   const pages = chunk(sorted, pageSize);
   const isLastPage = page >= pages.length - 1;
 
-  const renderRow = (subscription: Subscription, index: number, count: number) => {
+  const getDividerLabel = (chargeDate: string, previousDate?: string) => {
+    const divider = getMonthDivider(chargeDate, previousDate);
+    if (!divider) return null;
+    const date = parseIsoDate(chargeDate);
+    return divider === 'next'
+      ? t('upcoming.nextMonth', { month: getMonthName(date, language) })
+      : getMonthLabel(date, language);
+  };
+
+  const renderRow = (subscription: Subscription, index: number, items: Subscription[]) => {
+    const dividerLabel = getDividerLabel(
+      subscription.nextChargeDate,
+      items[index - 1]?.nextChargeDate,
+    );
     const days = daysUntil(subscription.nextChargeDate);
     const isManual = subscription.paymentMode === 'manual';
     const isOverdue = isManual && days < 0;
@@ -58,9 +74,14 @@ export const UpcomingCharges = ({
         exiting={ROW_EXITING}
         layout={ROW_LAYOUT}
       >
+        {dividerLabel && (
+          <Text style={styles.monthDivider} accessibilityRole="header">
+            {dividerLabel}
+          </Text>
+        )}
         <SubscriptionRow
           subscription={subscription}
-          showDivider={index < count - 1}
+          showDivider={index < items.length - 1}
           hideAmount={hideAmounts}
           onPress={() => openSubscription(subscription.id)}
           subtitle={
@@ -132,7 +153,7 @@ export const UpcomingCharges = ({
                 <View key={pageIndex} style={{ width }}>
                   <Animated.View style={styles.list} layout={ROW_LAYOUT}>
                     {items.map((subscription, index) =>
-                      renderRow(subscription, index, items.length),
+                      renderRow(subscription, index, items),
                     )}
                   </Animated.View>
                 </View>
@@ -166,6 +187,12 @@ const useStyles = createStyles((colors) => ({
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     paddingHorizontal: spacing.md,
+  },
+  monthDivider: {
+    color: colors.textMuted,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    paddingTop: 14,
   },
   soon: { color: colors.warning, fontFamily: fonts.medium },
   empty: {

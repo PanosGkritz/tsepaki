@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { MonthSummaryCard } from '../../components/MonthSummaryCard';
+import { NextPaymentSheet } from '../../components/NextPaymentSheet';
 import { POOF_DURATION } from '../../components/PoofOut';
 import { PriceIncreaseCard } from '../../components/PriceIncreaseCard';
 import { ProBadge } from '../../components/ProCard';
@@ -23,6 +24,7 @@ import { cancelSubscription, getSubscriptions, postponeReview } from '../../db/s
 import { notifyDataChanged, onDataChanged } from '../../lib/events';
 import { hapticRemove, hapticSuccess } from '../../lib/haptics';
 import { buildGreeting } from '../../lib/greeting';
+import { getNextPaymentQuestion, type NextPayment, type NextPaymentQuestion } from '../../lib/payments';
 import { syncReminders } from '../../lib/reminders';
 import { getReviewWindowStart, pickReviewCandidate } from '../../lib/review';
 import { createStyles } from '../../lib/styles';
@@ -43,6 +45,8 @@ export default function Home() {
   const [increase, setIncrease] = useState<PriceChange | null>(null);
   const [increaseRemoving, setIncreaseRemoving] = useState(false);
   const [dismissedTips, setDismissedTips] = useState<string[]>([]);
+  const [question, setQuestion] = useState<NextPaymentQuestion | null>(null);
+  const closeQuestion = useCallback(() => setQuestion(null), []);
 
   const load = useCallback(async () => {
     const settings = await getSettings(db);
@@ -78,11 +82,18 @@ export default function Home() {
 
   useEffect(() => onDataChanged(load), [load]);
 
-  const handleMarkPaid = async (subscription: Subscription) => {
-    await markChargesPaid(db, [subscription.id], subscription.nextChargeDate);
+  const savePaid = async (subscription: Subscription, next?: NextPayment) => {
+    setQuestion(null);
+    await markChargesPaid(db, [subscription.id], subscription.nextChargeDate, next);
     hapticSuccess();
     await syncReminders(db);
     await load();
+  };
+
+  const handleMarkPaid = (subscription: Subscription) => {
+    const nextQuestion = getNextPaymentQuestion(subscription);
+    if (nextQuestion) setQuestion(nextQuestion);
+    else savePaid(subscription);
   };
 
   const keepReviewed = async (subscription: Subscription) => {
@@ -182,6 +193,14 @@ export default function Home() {
       />
 
       <UpcomingCharges subscriptions={subscriptions} onMarkPaid={handleMarkPaid} />
+
+      {question && (
+        <NextPaymentSheet
+          question={question}
+          onSelect={(next) => savePaid(question.subscription, next)}
+          onClose={closeQuestion}
+        />
+      )}
 
       {isPro && increasedSubscription && increase && (
         <PriceIncreaseCard

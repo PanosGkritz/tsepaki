@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
+import { NextPaymentSheet } from '../../components/NextPaymentSheet';
 import { PriceHistory } from '../../components/PriceHistory';
 import { ProBadge } from '../../components/ProCard';
 import { SharePayments } from '../../components/SharePayments';
@@ -21,6 +22,7 @@ import { daysUntil, formatChargeDay, parseIsoDate } from '../../lib/dates';
 import { notifyDataChanged } from '../../lib/events';
 import { formatEuro } from '../../lib/format';
 import { hapticRemove, hapticSuccess } from '../../lib/haptics';
+import { getNextPaymentQuestion, type NextPayment, type NextPaymentQuestion } from '../../lib/payments';
 import { syncReminders } from '../../lib/reminders';
 import { getMonthName, toAccusative } from '../../lib/stats';
 import { createStyles } from '../../lib/styles';
@@ -50,6 +52,8 @@ export default function EditSubscription() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [totals, setTotals] = useState<Totals | null>(null);
+  const [question, setQuestion] = useState<NextPaymentQuestion | null>(null);
+  const closeQuestion = useCallback(() => setQuestion(null), []);
 
   useEffect(() => {
     getSubscription(db, id).then(setSubscription);
@@ -74,18 +78,31 @@ export default function EditSubscription() {
     await finish();
   };
 
-  const handleMarkPaid = async () => {
-    await markChargesPaid(db, [subscription.id], subscription.nextChargeDate);
+  const savePaid = async (next?: NextPayment) => {
+    setQuestion(null);
+    await markChargesPaid(db, [subscription.id], subscription.nextChargeDate, next);
     hapticSuccess();
     await finish();
   };
 
-  const confirmCancel = () =>
+  // Μετά την πληρωμή η σελίδα κλείνει, οπότε οι αλλαγές πρέπει να έχουν αποθηκευτεί.
+  const handleMarkPaid = (hasUnsavedChanges: boolean) => {
+    if (hasUnsavedChanges) {
+      Alert.alert(t('unsaved.saveFirstTitle'), t('unsaved.saveFirstMessage'));
+      return;
+    }
+    const nextQuestion = getNextPaymentQuestion(subscription);
+    if (nextQuestion) setQuestion(nextQuestion);
+    else savePaid();
+  };
+
+  const confirmCancel = (allowLeaving: () => void) =>
     Alert.alert(t('edit.cancelTitle'), t('edit.cancelMessage'), [
       { text: t('edit.cancelNo'), style: 'cancel' },
       {
         text: t('edit.cancelYes'),
         onPress: async () => {
+          allowLeaving();
           await cancelSubscription(db, subscription.id);
           hapticRemove();
           await finish();
@@ -93,13 +110,14 @@ export default function EditSubscription() {
       },
     ]);
 
-  const confirmDelete = () =>
+  const confirmDelete = (allowLeaving: () => void) =>
     Alert.alert(t('edit.deleteTitle'), t('edit.deleteMessage'), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('edit.delete'),
         style: 'destructive',
         onPress: async () => {
+          allowLeaving();
           await deleteSubscription(db, subscription.id);
           hapticRemove();
           await finish();
@@ -114,11 +132,11 @@ export default function EditSubscription() {
       service={service}
       initial={subscription}
       onSubmit={handleSubmit}
-      footer={
+      footer={({ hasUnsavedChanges, allowLeaving }) => (
         <View style={styles.footer}>
           {canMarkPaid && (
             <Pressable
-              onPress={handleMarkPaid}
+              onPress={() => handleMarkPaid(hasUnsavedChanges)}
               accessibilityRole="button"
               style={({ pressed }) => [styles.paidButton, pressed && styles.pressed]}
             >
@@ -164,7 +182,7 @@ export default function EditSubscription() {
 
           <View style={styles.actions}>
             <Pressable
-              onPress={confirmCancel}
+              onPress={() => confirmCancel(allowLeaving)}
               accessibilityRole="button"
               style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
             >
@@ -172,15 +190,19 @@ export default function EditSubscription() {
             </Pressable>
 
             <Pressable
-              onPress={confirmDelete}
+              onPress={() => confirmDelete(allowLeaving)}
               accessibilityRole="button"
               style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
             >
               <Text style={styles.deleteText}>{t('edit.delete')}</Text>
             </Pressable>
           </View>
+
+          {question && (
+            <NextPaymentSheet question={question} onSelect={savePaid} onClose={closeQuestion} />
+          )}
         </View>
-      }
+      )}
     />
   );
 }

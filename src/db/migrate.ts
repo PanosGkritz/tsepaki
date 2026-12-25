@@ -1,7 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { seedDemoData } from '../data/demoSeed';
 
-export const DATABASE_VERSION = 12;
+export const DATABASE_VERSION = 13;
 
 // Οι βάσεις για εγγραφές οθόνης (src/app/_layout.tsx → databaseName="tsepaki-demo.db",
 // «tsepaki-demo2.db» κ.λπ. για να ξεκινήσει από την αρχή) γεμίζουν με παραδείγματα.
@@ -170,6 +170,15 @@ export const migrateDbIfNeeded = async (db: SQLiteDatabase) => {
       `);
 
       currentVersion = 12;
+    }
+
+    if (currentVersion === 12) {
+      await db.execAsync(`
+        ALTER TABLE subscriptions ADD COLUMN billing_day INTEGER;
+        UPDATE subscriptions SET billing_day = CAST(substr(next_charge_date, 9, 2) AS INTEGER);
+      `);
+
+      currentVersion = 13;
     }
 
     if (isFreshDatabase && DEMO_DATABASE.test(db.databasePath)) {

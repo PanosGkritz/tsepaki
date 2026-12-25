@@ -42,7 +42,7 @@ export const getSavedThisYear = (
     let date = subscription.nextChargeDate;
     while (date <= todayIso) {
       if (date >= from) saved += getMyCost(subscription);
-      date = addCycle(date, subscription.cycle);
+      date = addCycle(date, subscription.cycle, subscription.billingDay);
     }
     return sum + saved;
   }, 0);

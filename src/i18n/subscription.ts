@@ -63,6 +63,32 @@ export const subscriptionStrings = {
     en: 'Something went wrong while saving. Please try again.',
   },
 
+  'unsaved.title': { el: 'Να κρατήσω τις αλλαγές;', en: 'Keep your changes?' },
+  'unsaved.message': {
+    el: 'Άλλαξες κάτι σε αυτή τη συνδρομή και δεν το έχεις αποθηκεύσει.',
+    en: 'You changed something in this subscription and haven’t saved it.',
+  },
+  'unsaved.save': { el: 'Αποθήκευση', en: 'Save' },
+  'unsaved.discard': { el: 'Χωρίς αποθήκευση', en: 'Don’t save' },
+  'unsaved.stay': { el: 'Συνέχεια επεξεργασίας', en: 'Keep editing' },
+  'unsaved.errorTitle': { el: 'Δεν αποθηκεύτηκε', en: 'Not saved' },
+  'unsaved.saveFirstTitle': { el: 'Αποθήκευσε πρώτα', en: 'Save first' },
+  'unsaved.saveFirstMessage': {
+    el: 'Έχεις αλλαγές που δεν αποθηκεύτηκαν. Πάτα «Αποθήκευση αλλαγών» και μετά σημείωσε την πληρωμή.',
+    en: 'You have unsaved changes. Tap “Save changes”, then mark the payment.',
+  },
+
+  'nextPayment.title': { el: 'Πότε είναι η επόμενη πληρωμή;', en: 'When is the next payment?' },
+  'nextPayment.message': {
+    el: '{name}: η πληρωμή είναι για {day} και τη σημειώνεις σήμερα.',
+    en: '{name}: this payment is due {day} and you’re marking it today.',
+  },
+  'nextPayment.usual': { el: 'Στη μέρα που είναι πάντα', en: 'On its usual day' },
+  'nextPayment.fromTodayMonthly': { el: 'Έναν μήνα από σήμερα', en: 'One month from today' },
+  'nextPayment.fromTodayYearly': { el: 'Έναν χρόνο από σήμερα', en: 'One year from today' },
+  'nextPayment.other': { el: 'Άλλη μέρα', en: 'Another day' },
+  'nextPayment.confirm': { el: 'Επόμενη πληρωμή: {day}', en: 'Next payment: {day}' },
+
   'edit.markPaid': { el: 'Το πλήρωσα · {day}', en: 'Mark as paid · {day}' },
   'edit.totalsLabel': { el: 'Έχεις δώσει συνολικά', en: 'Total spent so far' },
   'edit.totalsNone': {

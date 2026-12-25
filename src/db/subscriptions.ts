@@ -5,7 +5,7 @@ import type {
   PaymentMode,
   Subscription,
 } from '../types/subscription';
-import { addMonths, toIsoDate } from '../lib/dates';
+import { addMonths, getDayOfMonth, toIsoDate } from '../lib/dates';
 import { REVIEW_AFTER_MONTHS } from '../lib/review';
 import { recordManualPriceChange } from './priceChanges';
 import { parseShare, serializeShare } from '../lib/share';
@@ -16,6 +16,7 @@ type SubscriptionRow = {
   price_cents: number;
   cycle: string;
   next_charge_date: string;
+  billing_day: number | null;
   color: string;
   category: string;
   service_id: string | null;
@@ -41,6 +42,7 @@ const toSubscription = (row: SubscriptionRow): Subscription => ({
   price: row.price_cents / 100,
   cycle: toCycle(row.cycle),
   nextChargeDate: row.next_charge_date,
+  billingDay: row.billing_day ?? undefined,
   color: row.color,
   category: row.category,
   paymentMode: toPaymentMode(row.payment_mode),
@@ -74,8 +76,8 @@ export const insertSubscription = async (db: SQLiteDatabase, subscription: NewSu
   await db.runAsync(
     `INSERT INTO subscriptions
        (id, name, price_cents, cycle, next_charge_date, color, category, service_id, domain,
-        payment_mode, card, is_trial, share, plan, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        payment_mode, card, is_trial, share, plan, created_at, billing_day)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     id,
     subscription.name,
     Math.round(subscription.price * 100),
@@ -91,6 +93,7 @@ export const insertSubscription = async (db: SQLiteDatabase, subscription: NewSu
     serializeShare(subscription.share),
     subscription.plan ?? null,
     toIsoDate(new Date()),
+    getDayOfMonth(subscription.nextChargeDate),
   );
 
   return id;
@@ -107,7 +110,8 @@ export const updateSubscription = async (
     `UPDATE subscriptions
      SET name = ?, price_cents = ?, cycle = ?, next_charge_date = ?, color = ?,
          category = ?, service_id = ?, domain = ?, payment_mode = ?, card = ?, is_trial = ?,
-         share = ?, plan = ?
+         share = ?, plan = ?,
+         billing_day = CASE WHEN next_charge_date = ? THEN billing_day ELSE ? END
      WHERE id = ?`,
     subscription.name,
     Math.round(subscription.price * 100),
@@ -122,6 +126,8 @@ export const updateSubscription = async (
     subscription.isTrial ? 1 : 0,
     serializeShare(subscription.share),
     subscription.plan ?? null,
+    subscription.nextChargeDate,
+    getDayOfMonth(subscription.nextChargeDate),
     id,
   );
 

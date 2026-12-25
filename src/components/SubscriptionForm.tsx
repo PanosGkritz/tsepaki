@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
-import { router } from 'expo-router';
+import { router, usePreventRemove } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -87,13 +88,20 @@ const initialPaymentMode = (initial?: Subscription, service?: ServiceTemplate): 
   return service?.domain ? 'auto' : 'manual';
 };
 
+// Για τα κουμπιά κάτω από τη φόρμα, που κλείνουν κι αυτά τη σελίδα.
+export type FormFooterState = {
+  hasUnsavedChanges: boolean;
+  // Η σελίδα κλείνει χωρίς να ρωτήσει για τις αλλαγές, π.χ. μετά από διαγραφή.
+  allowLeaving: () => void;
+};
+
 type SubscriptionFormProps = {
   title: string;
   submitLabel: string;
   service?: ServiceTemplate;
   initial?: Subscription;
   onSubmit: (values: NewSubscription) => Promise<void>;
-  footer?: React.ReactNode;
+  footer?: (state: FormFooterState) => React.ReactNode;
 };
 
 export const SubscriptionForm = ({
@@ -139,6 +147,7 @@ export const SubscriptionForm = ({
   const [showAndroidPicker, setShowAndroidPicker] = useState(false);
   const [error, setError] = useState<StringKey | null>(null);
   const [saving, setSaving] = useState(false);
+  const [canLeave, setCanLeave] = useState(false);
 
   useEffect(() => {
     getCardLabels(db).then(setSavedCards);
@@ -150,6 +159,20 @@ export const SubscriptionForm = ({
   const color = service?.color ?? initial?.color ?? pickColor(trimmedName || '?');
   const plans = usesCatalogPrices ? getServicePlans(service) : [];
   const selectedPlan = plans.find((plan) => getPlanPrice(plan, cycle) === price);
+
+  const share = isShared ? draftToShare(shareDraft) : undefined;
+  const initialShare = initial?.share && draftToShare(shareToDraft(initial.share, language));
+  const hasUnsavedChanges =
+    initial !== undefined &&
+    (trimmedName !== initial.name ||
+      price !== initial.price ||
+      cycle !== initial.cycle ||
+      toIsoDate(nextDate) !== initial.nextChargeDate ||
+      category !== initialCategory(initial) ||
+      paymentMode !== initial.paymentMode ||
+      isTrial !== Boolean(initial.isTrial) ||
+      trimmedCard !== (initial.card ?? '') ||
+      JSON.stringify(share) !== JSON.stringify(initialShare));
 
   const selectPlan = (plan: ServicePlan) => {
     const planCycle = getPlanCycle(plan, cycle);
@@ -171,27 +194,18 @@ export const SubscriptionForm = ({
     if (event.type === 'set' && date) setNextDate(date);
   };
 
-  const handleSave = async () => {
-    if (!trimmedName) {
-      setError('form.errorName');
-      return;
-    }
-    if (price === null) {
-      setError('form.errorPrice');
-      return;
-    }
-    if (looksLikeCardNumber(trimmedCard)) {
-      setError('form.errorCard');
-      return;
-    }
-    if (isShared && shareDraft.people.length === 0) {
-      setError('share.errorPeople');
-      return;
-    }
-    if (isShared && !isShareDraftValid(shareDraft, price)) {
-      setError('share.errorAmounts');
-      return;
-    }
+  const fail = (key: StringKey) => {
+    setError(key);
+    return key;
+  };
+
+  // Επιστρέφει το λάθος, αν δεν αποθηκεύτηκε.
+  const handleSave = async (): Promise<StringKey | null> => {
+    if (!trimmedName) return fail('form.errorName');
+    if (price === null) return fail('form.errorPrice');
+    if (looksLikeCardNumber(trimmedCard)) return fail('form.errorCard');
+    if (isShared && shareDraft.people.length === 0) return fail('share.errorPeople');
+    if (isShared && !isShareDraftValid(shareDraft, price)) return fail('share.errorAmounts');
 
     setError(null);
     setSaving(true);
@@ -209,7 +223,7 @@ export const SubscriptionForm = ({
         domain: service?.domain ?? initial?.domain,
         card: trimmedCard || undefined,
         isTrial,
-        share: isShared ? draftToShare(shareDraft) : undefined,
+        share,
         // Το πακέτο κρατιέται μόνο αν η τιμή είναι ακόμα αυτή του πακέτου (για τις αυξήσεις του Pro).
         plan:
           selectedPlan?.name ??
@@ -217,11 +231,33 @@ export const SubscriptionForm = ({
             ? initial.plan
             : undefined),
       });
+      return null;
     } catch {
-      setError('form.errorSave');
       setSaving(false);
+      return fail('form.errorSave');
     }
   };
+
+  // Το λάθος φαίνεται κάτω από τη φόρμα, οπότε εδώ το λέμε και σε μήνυμα.
+  const saveAndLeave = async () => {
+    const problem = await handleSave();
+    if (problem) Alert.alert(t('unsaved.errorTitle'), t(problem));
+  };
+
+  usePreventRemove(hasUnsavedChanges && !saving && !canLeave, ({ repeat }) =>
+    Alert.alert(t('unsaved.title'), t('unsaved.message'), [
+      { text: t('unsaved.stay'), style: 'cancel' },
+      {
+        text: t('unsaved.discard'),
+        style: 'destructive',
+        onPress: () => {
+          setCanLeave(true);
+          repeat();
+        },
+      },
+      { text: t('unsaved.save'), onPress: saveAndLeave },
+    ]),
+  );
 
   return (
     <KeyboardAvoidingView
@@ -454,7 +490,7 @@ export const SubscriptionForm = ({
           <Text style={styles.saveButtonText}>{saving ? t('form.saving') : submitLabel}</Text>
         </Pressable>
 
-        {footer}
+        {footer?.({ hasUnsavedChanges, allowLeaving: () => setCanLeave(true) })}
       </ScrollView>
     </KeyboardAvoidingView>
   );

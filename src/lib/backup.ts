@@ -3,7 +3,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { DATABASE_VERSION as SCHEMA_VERSION } from '../db/migrate';
-import { toIsoDate } from './dates';
+import { getDayOfMonth, toIsoDate } from './dates';
 
 const BACKUP_APP = 'tsepaki';
 const BACKUP_VERSION = 1;
@@ -18,6 +18,7 @@ type SubscriptionBackupRow = {
   price_cents: number;
   cycle: string;
   next_charge_date: string;
+  billing_day: number | null;
   color: string;
   category: string;
   created_at: string | null;
@@ -77,7 +78,8 @@ export const exportBackup = async (db: SQLiteDatabase, dialogTitle: string) => {
   const [subscriptions, charges, settings, sharePayments, priceChanges] = await Promise.all([
     db.getAllAsync<SubscriptionBackupRow>(
       `SELECT id, name, price_cents, cycle, next_charge_date, color, category, created_at,
-              service_id, domain, cancelled_at, payment_mode, card, is_trial, review_after, share, plan
+              service_id, domain, cancelled_at, payment_mode, card, is_trial, review_after, share, plan,
+              billing_day
        FROM subscriptions`,
     ),
     db.getAllAsync<ChargeBackupRow>(
@@ -146,8 +148,8 @@ export const restoreBackup = async (db: SQLiteDatabase, backup: Backup) => {
       await db.runAsync(
         `INSERT INTO subscriptions (id, name, price_cents, cycle, next_charge_date, color, category,
                                     created_at, service_id, domain, cancelled_at, payment_mode, card,
-                                    is_trial, review_after, share, plan)
-         VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, datetime('now')), ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                                    is_trial, review_after, share, plan, billing_day)
+         VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, datetime('now')), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         row.id,
         row.name,
         row.price_cents,
@@ -165,6 +167,7 @@ export const restoreBackup = async (db: SQLiteDatabase, backup: Backup) => {
         row.review_after,
         row.share,
         row.plan,
+        row.billing_day,
       );
     }
 
@@ -242,6 +245,7 @@ const toSubscriptionRow = (value: unknown): SubscriptionBackupRow | null => {
     review_after,
     share,
     plan,
+    billing_day,
   } = value;
 
   if (
@@ -270,6 +274,8 @@ const toSubscriptionRow = (value: unknown): SubscriptionBackupRow | null => {
     price_cents,
     cycle,
     next_charge_date,
+    // Τα παλιότερα αντίγραφα δεν την έχουν: την παίρνουμε από την επόμενη χρέωση.
+    billing_day: isInteger(billing_day) ? billing_day : getDayOfMonth(next_charge_date),
     color,
     category,
     created_at: created_at ?? null,

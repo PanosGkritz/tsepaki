@@ -19,6 +19,7 @@ export const homeStrings = {
     en: 'No subscriptions yet. Add your first one and we’ll remind you before every charge.',
   },
   'upcoming.emptyAction': { el: 'Πρόσθεσε συνδρομή', en: 'Add a subscription' },
+  'upcoming.nextMonth': { el: 'Επόμενος μήνας · {month}', en: 'Next month · {month}' },
   'upcoming.overdue': { el: 'εκκρεμεί', en: 'overdue' },
   'upcoming.swipe': { el: 'Σύρε για τις υπόλοιπες', en: 'Swipe for more' },
   'upcoming.markPaid': { el: 'Πλήρωσα', en: 'Paid' },

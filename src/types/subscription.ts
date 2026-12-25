@@ -20,6 +20,8 @@ export type Subscription = {
   price: number;
   cycle: BillingCycle;
   nextChargeDate: string;
+  // Η μέρα του μήνα που χρεώνεται (π.χ. 31), ακόμα κι αν ένας μικρότερος μήνας τη φέρνει νωρίτερα.
+  billingDay?: number;
   color: string;
   category: string;
   paymentMode: PaymentMode;
@@ -34,4 +36,7 @@ export type Subscription = {
   reviewAfter?: string;
 };
 
-export type NewSubscription = Omit<Subscription, 'id' | 'createdAt' | 'reviewAfter'>;
+export type NewSubscription = Omit<
+  Subscription,
+  'id' | 'createdAt' | 'reviewAfter' | 'billingDay'
+>;

@@ -359,10 +359,10 @@ const fillList = (template: string, values: Record<string, string>) =>
 const chargeDatesBetween = (subscription: Subscription, fromIso: string, toIso: string) => {
   const dates: string[] = [];
   let date = subscription.nextChargeDate;
-  while (date < fromIso) date = addCycle(date, subscription.cycle);
+  while (date < fromIso) date = addCycle(date, subscription.cycle, subscription.billingDay);
   while (date <= toIso) {
     dates.push(date);
-    date = addCycle(date, subscription.cycle);
+    date = addCycle(date, subscription.cycle, subscription.billingDay);
   }
   return dates;
 };
