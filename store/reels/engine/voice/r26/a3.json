@@ -1,0 +1,32 @@
+{
+ "text": "[upbeat] Μοίρασέ το σε τρία βήματα.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Μοίρασέ",
+   "start": 0.16,
+   "end": 0.56
+  },
+  {
+   "text": "το",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "text": "σε",
+   "start": 0.88,
+   "end": 1.12
+  },
+  {
+   "text": "τρία",
+   "start": 1.16,
+   "end": 1.44
+  },
+  {
+   "text": "βήματα.",
+   "start": 1.52,
+   "end": 2.32
+  }
+ ]
+}

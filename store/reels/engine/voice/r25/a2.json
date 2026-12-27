@@ -1,0 +1,27 @@
+{
+ "text": "[knowing] Το Τσεπάκι το ξέρει.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Το",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "text": "Τσεπάκι",
+   "start": 0.2,
+   "end": 0.72
+  },
+  {
+   "text": "το",
+   "start": 0.76,
+   "end": 0.88
+  },
+  {
+   "text": "ξέρει.",
+   "start": 0.96,
+   "end": 1.84
+  }
+ ]
+}

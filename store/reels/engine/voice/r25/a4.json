@@ -1,0 +1,27 @@
+{
+ "text": "Ένα: πάτα το Ιστορικό.",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Ένα:",
+   "start": 0.0,
+   "end": 0.88
+  },
+  {
+   "text": "πάτα",
+   "start": 0.96,
+   "end": 1.2
+  },
+  {
+   "text": "το",
+   "start": 1.24,
+   "end": 1.32
+  },
+  {
+   "text": "Ιστορικό.",
+   "start": 1.36,
+   "end": 2.24
+  }
+ ]
+}

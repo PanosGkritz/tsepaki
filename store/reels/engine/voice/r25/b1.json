@@ -1,0 +1,32 @@
+{
+ "text": "[curious] Πόσα έδωσες φέτος σε συνδρομές;",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Πόσα",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "text": "έδωσες",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "text": "φέτος",
+   "start": 0.84,
+   "end": 1.2
+  },
+  {
+   "text": "σε",
+   "start": 1.227,
+   "end": 1.28
+  },
+  {
+   "text": "συνδρομές;",
+   "start": 1.32,
+   "end": 2.08
+  }
+ ]
+}

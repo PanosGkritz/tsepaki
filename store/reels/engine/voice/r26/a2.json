@@ -1,0 +1,27 @@
+{
+ "text": "[knowing] Και ποιος σού χρωστάει;",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Και",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "text": "ποιος",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "σού",
+   "start": 0.507,
+   "end": 0.6
+  },
+  {
+   "text": "χρωστάει;",
+   "start": 0.64,
+   "end": 1.68
+  }
+ ]
+}

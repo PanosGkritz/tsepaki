@@ -1,0 +1,42 @@
+{
+ "text": "[annoyed] Πάλι εγώ πλήρωσα το Spotify για όλους.",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Πάλι",
+   "start": 0.08,
+   "end": 0.4
+  },
+  {
+   "text": "εγώ",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "text": "πλήρωσα",
+   "start": 0.8,
+   "end": 1.147
+  },
+  {
+   "text": "το",
+   "start": 1.173,
+   "end": 1.24
+  },
+  {
+   "text": "Spotify",
+   "start": 1.28,
+   "end": 1.76
+  },
+  {
+   "text": "για",
+   "start": 1.787,
+   "end": 1.92
+  },
+  {
+   "text": "όλους.",
+   "start": 1.96,
+   "end": 2.64
+  }
+ ]
+}
