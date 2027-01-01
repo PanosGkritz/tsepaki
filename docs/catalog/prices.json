@@ -2,7 +2,26 @@
   "version": 1,
   "asOf": {
     "el": "Νοεμβρίου 2026",
-    "en": "November 2026"
+    "en": "November 2026",
+    "de": "November 2026",
+    "fr": "novembre 2026",
+    "es": "noviembre de 2026"
+  },
+  "rates": {
+    "asOf": "2026-12-31",
+    "perEuro": {
+      "USD": 1.0585,
+      "GBP": 0.833,
+      "CHF": 0.9209,
+      "SEK": 11.2275,
+      "NOK": 10.593,
+      "DKK": 7.4757,
+      "PLN": 4.4463,
+      "CZK": 24.504,
+      "RON": 5.349,
+      "CAD": 1.5278,
+      "AUD": 1.633
+    }
   },
   "services": {
     "netflix": [
@@ -152,18 +171,42 @@
       {
         "name": "Essential",
         "monthly": 9.99,
+        "quarterly": 27.99,
         "yearly": 71.99,
         "isDefault": true
       },
       {
         "name": "Extra",
         "monthly": 15.99,
+        "quarterly": 43.99,
         "yearly": 125.99
       },
       {
         "name": "Premium",
         "monthly": 18.99,
+        "quarterly": 54.99,
         "yearly": 151.99
+      }
+    ],
+    "nintendo": [
+      {
+        "name": "Individual",
+        "monthly": 3.99,
+        "quarterly": 7.99,
+        "yearly": 19.99,
+        "isDefault": true
+      },
+      {
+        "name": "Individual + Expansion Pack",
+        "yearly": 39.99
+      },
+      {
+        "name": "Family",
+        "yearly": 34.99
+      },
+      {
+        "name": "Family + Expansion Pack",
+        "yearly": 69.99
       }
     ],
     "icloud": [
