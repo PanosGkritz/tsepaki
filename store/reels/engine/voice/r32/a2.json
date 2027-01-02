@@ -1,0 +1,22 @@
+{
+ "text": "[reassuring] Όχι. Πατάς «Πλήρωσα».",
+ "voice": "aTP4J5SJLQl74WTSRXKW",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Όχι.",
+   "start": 0.16,
+   "end": 0.76
+  },
+  {
+   "text": "Πατάς",
+   "start": 0.96,
+   "end": 1.52
+  },
+  {
+   "text": "«Πλήρωσα».",
+   "start": 1.76,
+   "end": 2.72
+  }
+ ]
+}

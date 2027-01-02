@@ -1,0 +1,42 @@
+{
+ "text": "[shocked] Ανοίξατε το Pro σε όλους; Σας χάκαραν;",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Ανοίξατε",
+   "start": 0.08,
+   "end": 0.56
+  },
+  {
+   "text": "το",
+   "start": 0.613,
+   "end": 0.72
+  },
+  {
+   "text": "Pro",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "text": "σε",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "text": "όλους;",
+   "start": 1.2,
+   "end": 1.92
+  },
+  {
+   "text": "Σας",
+   "start": 1.96,
+   "end": 2.16
+  },
+  {
+   "text": "χάκαραν;",
+   "start": 2.2,
+   "end": 3.04
+  }
+ ]
+}

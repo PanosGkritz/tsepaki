@@ -56,7 +56,7 @@
       <div style="position:absolute;left:60px;top:330px;transform:scale(${0.6 + 0.4 * ik});transform-origin:left center">${big('ΟΛΑ ΟΣΑ<br>ΠΛΗΡΩΝΕΙΣ,<br>ΣΕ ΕΝΑ<br>ΜΕΡΟΣ.', 150, K.cream)}</div>
       <div style="position:absolute;left:70px;right:70px;top:1100px;${INK};background:${K.cream};border-radius:40px;padding:40px;display:flex;align-items:center;gap:34px;transform:translateY(${(1 - ck) * 300}px) rotate(-1.5deg);opacity:${clamp(ck)}">
         <img src="icon.png" style="width:180px;height:180px;border-radius:40px;border:6px solid ${K.ink}">
-        <div>${big('Τσεπάκι', 100, K.ink, 'letter-spacing:-3px')}<div style="font:800 44px Inter;color:${K.green};margin-top:12px">${window.REEL && window.REEL.live ? 'Τώρα στο Google Play' : 'Σύντομα στο Google Play'}</div></div></div>
+        <div>${big('Τσεπάκι', 100, K.ink, 'letter-spacing:-3px')}<div style="font:800 44px Inter;color:${K.green};margin-top:12px">${window.REEL && window.REEL.live ? 'Τώρα στο Google Play' : 'Έρχεται στο Google Play'}</div></div></div>
       <div style="position:absolute;right:80px;top:1010px;transform:scale(${sk}) rotate(7deg)">${sticker('ΔΩΡΕΑΝ', K.bright)}</div>
     </div>`;
   }

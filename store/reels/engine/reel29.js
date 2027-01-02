@@ -1,0 +1,20 @@
+// Reel 29 · «Το HBO Max το βλέπουμε τρεις. Το πληρώνω εγώ.» · κοινή συνδρομή σε 3 βήματα (πραγματική εγγραφή, 1.0.4)
+CLIPREEL({
+  dur: 27.4, hookEnd: 3.5, phoneIn: 6.1, phoneOut: 21.0, endA: 24.8,
+  hook: (t, { K, slam, big, block, sticker, tag }) => [tag('ΤΣΕΠΑΚΙ · ΚΟΙΝΕΣ ΣΥΝΔΡΟΜΕΣ', true),
+    slam(t, 0.1, big('ΤΟ ΒΛΕΠΟΥΜΕ', 140, K.cream), { y: 320 }), slam(t, 1.2, big('ΤΡΕΙΣ.', 220, K.bright), { y: 480 }),
+    slam(t, 2.1, block('ΤΟ ΠΛΗΡΩΝΩ<br>ΕΓΩ.', 130, K.cream), { y: 800, rot: -3 }),
+    slam(t, 0.5, sticker('🍿🍿🍿', K.cream, 70), { y: 1250, x: 620, rot: 7 })],
+  promise: (t, { K, slam, big, block, tag }) => [tag('ΤΣΕΠΑΚΙ · ΚΟΙΝΕΣ ΣΥΝΔΡΟΜΕΣ'),
+    slam(t, 3.7, big('ΜΟΙΡΑΣΕ<br>ΤΟ', 190), { y: 250 }), slam(t, 4.5, block('ΣΕ 3 ΒΗΜΑΤΑ.', 130, K.cream), { y: 640, rot: -2 })],
+  segs: [{ a: 5.2, b: 8.3, clip: 'r5a', from: 0, rate: 1.9, n: 181 }, { a: 8.3, b: 11.1, clip: 'r5b', from: 0, rate: 1.1, n: 871 },
+    { a: 11.1, b: 16.2, clip: 'r5b', from: 5, rate: 3.4, n: 871 }, { a: 16.2, b: 18.6, clip: 'r5b', from: 22, rate: 1, n: 871 },
+    { a: 18.6, b: 21.0, clip: 'r5c', from: 0, rate: 1.3, n: 106 }],
+  steps: [{ a: 6.3, b: 11.0, n: 1, text: 'Άναψε «Τη μοιράζομαι»' }, { a: 11.2, b: 16.1, n: 2, text: 'Πρόσθεσε φίλους' }, { a: 16.3, b: 20.8, n: 3, text: 'Μετράει το μερίδιό σου' }],
+  stickers: [{ a: 16.6, b: 18.6, y: 1300, rot: 4, html: ({ sticker, K }) => sticker('ΙΣΑ ΚΟΜΜΑΤΙΑ ✂️', K.bright, 58) }],
+  result: (t, { K, slam, big, block }) => [slam(t, 21.35, block('3,67 €', 200, K.bright), { y: 380, rot: -2 }),
+    slam(t, 22.6, big('ΤΑ ΔΙΚΑ<br>ΜΟΥ.', 170, K.cream), { y: 720 })],
+  sfx: [[0.1, 'boom'], [0.5, 'pop'], [1.2, 'boom'], [2.1, 'boom'], [3.5, 'whoosh'], [3.7, 'boom'], [4.5, 'pop'], [5.2, 'whoosh'],
+    [6.3, 'pop'], [7.0, 'tap'], [9.2, 'toggle'], [11.2, 'pop'], [11.8, 'key'], [12.4, 'key'], [13.6, 'key'], [14.3, 'key'], [16.3, 'pop'], [16.6, 'coin'], [18.6, 'swipe'],
+    [20.6, 'whoosh'], [21.35, 'boom'], [22.6, 'pop'], [24.8, 'whoosh'], [25.4, 'chime']],
+});

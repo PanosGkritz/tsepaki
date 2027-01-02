@@ -1,0 +1,52 @@
+{
+ "text": "[annoyed] Το HBO Max το βλέπουμε τρεις. Το πληρώνω εγώ.",
+ "voice": "1SM7GgM6IMuvQlz2BwM3",
+ "model": "eleven_v4",
+ "words": [
+  {
+   "text": "Το",
+   "start": 0.07,
+   "end": 0.16
+  },
+  {
+   "text": "HBO",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "Max",
+   "start": 0.56,
+   "end": 0.8
+  },
+  {
+   "text": "το",
+   "start": 0.84,
+   "end": 0.92
+  },
+  {
+   "text": "βλέπουμε",
+   "start": 0.96,
+   "end": 1.36
+  },
+  {
+   "text": "τρεις.",
+   "start": 1.4,
+   "end": 1.92
+  },
+  {
+   "text": "Το",
+   "start": 2.08,
+   "end": 2.133
+  },
+  {
+   "text": "πληρώνω",
+   "start": 2.16,
+   "end": 2.56
+  },
+  {
+   "text": "εγώ.",
+   "start": 2.6,
+   "end": 3.2
+  }
+ ]
+}
